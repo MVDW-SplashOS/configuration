@@ -1036,5 +1036,16 @@ build:
             [debug]
             EOF
 
+            # GDM's home/state dir. The image root is read-only and the gdm
+            # build does not create it, so let tmpfiles make it on every boot
+            # (persistent /var or volatile overlay alike), and create it now
+            # so the factory /var copy carries it too.
+            cat > /usr/lib/tmpfiles.d/gdm.conf << "EOF"
+            d /var/lib/gdm 1770 gdm gdm -
+            d /var/lib/gdm/.local 0700 gdm gdm -
+            d /var/lib/gdm/.local/share 0700 gdm gdm -
+            EOF
+            install -dv -m1770 -o gdm -g gdm /var/lib/gdm
+
             systemctl enable gdm.service
             systemctl set-default graphical.target

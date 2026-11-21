@@ -41,6 +41,12 @@ build:
           package: systemd
           buildmode: 1
 
+        # D-Bus again, now with systemd units: molecule's pass 1 ran before
+        # systemd existed and installed no dbus.service/dbus.socket.
+        - task: compile
+          package: dbus
+          buildmode: 2
+
         - task: compile
           package: cpio
           buildmode: 1
