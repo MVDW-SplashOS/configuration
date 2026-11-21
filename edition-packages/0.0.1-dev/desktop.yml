@@ -23,7 +23,10 @@
 #                                   /var/lib/flatpak  system Flatpaks
 #                                   /var/home         user homes (/home is
 #                                                     a symlink to var/home)
-#                                   /var/lib, /var/log service state
+#                                   /var/lib service state
+#   LABEL=splashos-logs (ext4)      /var/log (persistent journal). Separate so
+#                                   boot logs survive even when there is no
+#                                   splashos-data partition (live session).
 #
 # One data partition instead of separate /home and /var partitions: Flatpak
 # apps and user data grow together, so a single pool never runs out on one
@@ -177,7 +180,18 @@ build:
         cat > "$splash_partition_root/etc/fstab" << EOF
         UUID=$rootuuid / ext4 ro 0 1
         LABEL=splashos-data /var ext4 defaults,nofail,x-systemd.device-timeout=5s 0 2
+        LABEL=splashos-logs /var/log ext4 defaults,nofail,x-systemd.device-timeout=5s 0 2
         tmpfs /tmp tmpfs mode=1777,nosuid,nodev 0 0
+        EOF
+
+        # Keep the journal on disk (LABEL=splashos-logs). journald creates
+        # /var/log/journal itself; without the partition it lands on the
+        # volatile overlay and is lost at reboot, like before.
+        mkdir -p "$splash_partition_root/usr/lib/systemd/journald.conf.d"
+        cat > "$splash_partition_root/usr/lib/systemd/journald.conf.d/50-splashos-persistent.conf" << EOF
+        [Journal]
+        Storage=persistent
+        SystemMaxUse=1G
         EOF
 
         mkdir -p "$splash_partition_root/boot/grub"
@@ -192,4 +206,4 @@ build:
         }
         EOF
 
-        echo "Desktop image is immutable: root ro + systemd.volatile=overlay, persistent /var on LABEL=splashos-data."
+        echo "Desktop image is immutable: root ro + systemd.volatile=overlay, persistent /var on LABEL=splashos-data, logs on LABEL=splashos-logs."
