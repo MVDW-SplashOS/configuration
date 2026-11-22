@@ -328,9 +328,12 @@ gdk_pixbuf:
 pango:
   url: "https://download.gnome.org/sources/pango/1.56/pango-{VERSION}.tar.xz"
   subdir: true
+# The release tarball does not ship its Rust crates; SourceStream vendors
+# them at repack time (cargo vendor) so the chroot build runs offline.
 librsvg:
   url: "https://download.gnome.org/sources/librsvg/{VERSION_MAJOR}.{VERSION_MINOR}/librsvg-{VERSION}.tar.xz"
   subdir: true
+  cargo_vendor: true
 libdrm:
   url: "https://dri.freedesktop.org/libdrm/libdrm-{VERSION}.tar.xz"
   subdir: true
