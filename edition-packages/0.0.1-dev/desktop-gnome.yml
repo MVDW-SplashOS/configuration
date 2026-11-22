@@ -122,6 +122,9 @@ packages:
       version: "1.10.8"
     - package: "pango"
       version: "1.56.3"
+    # Rsvg-2.0 typelib is imported by GNOME Shell at startup
+    - package: "librsvg"
+      version: "2.58.5"
     - package: "libdrm"
       version: "2.4.125"
     - package: "wayland"
@@ -551,6 +554,9 @@ build:
         - task: compile
           package: pango
           buildmode: 2
+        - task: compile
+          package: librsvg
+          buildmode: 1
         - task: compile
           package: libdrm
           buildmode: 1
@@ -1034,6 +1040,9 @@ build:
             [chooser]
 
             [debug]
+            # Development image: log GDM/session start-up details to the
+            # journal (persistent on LABEL=splashos-logs).
+            Enable=true
             EOF
 
             # GDM's home/state dir. The image root is read-only and the gdm
