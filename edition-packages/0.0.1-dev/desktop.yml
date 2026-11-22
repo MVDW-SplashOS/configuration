@@ -125,6 +125,9 @@ build:
             After=var.mount
             Before=local-fs.target systemd-tmpfiles-setup.service systemd-journal-flush.service
             ConditionPathExists=!/var/.splashos-initialized
+            # Only a real splashos-data partition needs seeding; without it
+            # /var is the image's own (already populated) directory.
+            ConditionPathIsMountPoint=/var
 
             [Service]
             Type=oneshot
@@ -174,15 +177,56 @@ build:
         KVER=$(basename $(ls -d "$splash_partition_root"/lib/modules/*))
 
         # / is read-only; systemd.volatile=overlay (GRUB below) gives the
-        # running system a writable tmpfs overlay. /var is the persistent
-        # splashos-data partition (nofail: boots as a live session without
-        # it). /tmp is tmpfs.
+        # running system a writable tmpfs overlay. /tmp is tmpfs.
+        #
+        # / is deliberately NOT in fstab: systemd-volatile-root (initrd)
+        # already keeps the ext4 lower layer read-only. A `/ ext4 ro` line
+        # made systemd-remount-fs remount the *overlay* read-only after
+        # switch-root -> /var/lib read-only -> logind/timesyncd fail -> no GDM.
+        #
+        # /var (LABEL=splashos-data) and /var/log (LABEL=splashos-logs) are
+        # NOT in fstab: `nofail` only detaches a mount from local-fs.target,
+        # but units with RequiresMountsFor=/var (systemd-logind through its
+        # StateDirectory, journal flush, ...) still hard-require var.mount.
+        # A missing partition then failed logind -> no seat -> no GDM
+        # greeter. The generator below only creates the mount units when
+        # the partition exists, so without it the system boots as a live
+        # session on the volatile overlay.
         cat > "$splash_partition_root/etc/fstab" << EOF
-        UUID=$rootuuid / ext4 ro 0 1
-        LABEL=splashos-data /var ext4 defaults,nofail,x-systemd.device-timeout=5s 0 2
-        LABEL=splashos-logs /var/log ext4 defaults,nofail,x-systemd.device-timeout=5s 0 2
         tmpfs /tmp tmpfs mode=1777,nosuid,nodev 0 0
         EOF
+
+        # Generators run after switch-root; the initramfs udev has already
+        # populated /dev/disk/by-label for the root disk by then.
+        mkdir -p "$splash_partition_root/usr/lib/systemd/system-generators"
+        cat > "$splash_partition_root/usr/lib/systemd/system-generators/splashos-persistent-mounts" << "EOF"
+        #!/bin/sh
+        # Mount the optional SplashOS persistent partitions when present.
+        out="${1:-/run/systemd/generator}"
+        mkdir -p "$out/local-fs.target.requires"
+        add_mount() {   # label  where  unit
+            # by-label links come from the initramfs udev; fall back to
+            # probing directly in case that udev never processed the disk.
+            [ -e "/dev/disk/by-label/$1" ] || blkid -L "$1" >/dev/null 2>&1 || return 0
+            cat > "$out/$3" << UNIT
+        [Unit]
+        Description=SplashOS persistent $2 ($1)
+        Documentation=file:/usr/lib/systemd/system-generators/splashos-persistent-mounts
+        Before=local-fs.target
+        $4
+        [Mount]
+        What=/dev/disk/by-label/$1
+        Where=$2
+        Type=ext4
+        Options=defaults
+        UNIT
+            ln -sf "../$3" "$out/local-fs.target.requires/$3"
+        }
+        add_mount splashos-data /var var.mount ""
+        add_mount splashos-logs /var/log var-log.mount "After=var.mount"
+        exit 0
+        EOF
+        chmod 755 "$splash_partition_root/usr/lib/systemd/system-generators/splashos-persistent-mounts"
 
         # Keep the journal on disk (LABEL=splashos-logs). journald creates
         # /var/log/journal itself; without the partition it lands on the
@@ -192,6 +236,9 @@ build:
         [Journal]
         Storage=persistent
         SystemMaxUse=1G
+        # Write to disk every second so a hard reset still leaves the crash in the log
+        # (the default 5 min lost everything after the first flush).
+        SyncIntervalSec=1s
         EOF
 
         mkdir -p "$splash_partition_root/boot/grub"
@@ -200,8 +247,14 @@ build:
         set timeout=5
         menuentry "SplashOS 0.0.1-dev Desktop (Kokomi)" {
             # No nomodeset: the 7.1.8 kernel has FRAMEBUFFER_CONSOLE, and
-            # GNOME Shell/mutter need KMS.
-            linux /boot/vmlinuz-$KVER-splashos-13.1-systemd root=UUID=$rootuuid ro systemd.volatile=overlay quiet
+            # GNOME Shell/mutter need KMS. vt.global_cursor_default=0: no
+            # blinking console cursor before the boot screen paints
+            # (splash-boot-screen-console.service turns it back on).
+            # splashos.bootlogo (kernel patch): the kernel repaints the boot
+            # logo instead of going black after the kexec handoff; it defers
+            # fbcon until console output, so loglevel=3 keeps harmless
+            # KERN_ERR driver noise from taking the console over.
+            linux /boot/vmlinuz-$KVER-splashos-13.1-systemd root=UUID=$rootuuid ro systemd.volatile=overlay quiet loglevel=3 vt.global_cursor_default=0 splashos.bootlogo
             initrd /boot/initramfs-$KVER.img
         }
         EOF

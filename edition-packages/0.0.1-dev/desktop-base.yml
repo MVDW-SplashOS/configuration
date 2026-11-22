@@ -128,6 +128,12 @@ packages:
     - package: "flatpak"
       version: "1.16.0"
 
+    # ---- boot screen ----------------------------------------------------
+    # Static boot-manager logo + progress bar (initrd + early boot), so the
+    # kexec handoff from the Splash Boot Manager shows no jump.
+    - package: "splash_boot_screen"
+      version: "0.1.0"
+
 build:
     - task: change_enviroment
       enviroment: chroot
@@ -247,6 +253,9 @@ build:
           buildmode: 1
         - task: compile
           package: flatpak
+          buildmode: 1
+        - task: compile
+          package: splash_boot_screen
           buildmode: 1
 
         # ---- immutable OS + Flatpak policy -------------------------------

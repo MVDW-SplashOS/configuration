@@ -328,6 +328,9 @@ gdk_pixbuf:
 pango:
   url: "https://download.gnome.org/sources/pango/1.56/pango-{VERSION}.tar.xz"
   subdir: true
+librsvg:
+  url: "https://download.gnome.org/sources/librsvg/{VERSION_MAJOR}.{VERSION_MINOR}/librsvg-{VERSION}.tar.xz"
+  subdir: true
 libdrm:
   url: "https://dri.freedesktop.org/libdrm/libdrm-{VERSION}.tar.xz"
   subdir: true
@@ -422,6 +425,10 @@ cage:
 # publishes the new release.
 splash_boot_manager:
   url: "https://github.com/MVDW-SplashOS/SplashBootManager/releases/download/v{VERSION}/splash_boot_manager-{VERSION}.tar.xz"
+  subdir: true
+# SplashOS boot screen (desktop edition): static logo + progress bar.
+splash_boot_screen:
+  url: "https://github.com/MVDW-SplashOS/SplashBootScreen/releases/download/v{VERSION}/splash_boot_screen-{VERSION}.tar.xz"
   subdir: true
 
 efibootmgr:
