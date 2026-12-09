@@ -202,6 +202,8 @@ build:
         cat > "$splash_partition_root/usr/lib/systemd/system-generators/splashos-persistent-mounts" << "EOF"
         #!/bin/sh
         # Mount the optional SplashOS persistent partitions when present.
+        # No Type=: mount(8) detects it (the installer formats them as
+        # bcachefs or btrfs; mount.bcachefs comes with bcachefs-tools).
         out="${1:-/run/systemd/generator}"
         mkdir -p "$out/local-fs.target.requires"
         add_mount() {   # label  where  unit
@@ -217,7 +219,6 @@ build:
         [Mount]
         What=/dev/disk/by-label/$1
         Where=$2
-        Type=ext4
         Options=defaults
         UNIT
             ln -sf "../$3" "$out/local-fs.target.requires/$3"

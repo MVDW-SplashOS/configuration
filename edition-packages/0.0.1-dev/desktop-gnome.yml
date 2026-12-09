@@ -415,6 +415,41 @@ packages:
       version: "1.22.3"
     - package: "gnome_control_center"
       version: "47.2"
+    # ---- bcachefs (default) / btrfs root filesystems ----------------------
+    # bcachefs is out of mainline since 6.18: bcachefs-tools builds the
+    # mount helper and the out-of-tree kernel module (dracut adds it to the
+    # initramfs). Its Rust part generates bindings with bindgen, which needs
+    # libclang: llvm + clang (built after mesa, which keeps its own config).
+    - package: "llvm"
+      version: "19.1.7"
+    - package: "clang"
+      version: "19.1.7"
+    - package: "lzo"
+      version: "2.10"
+    - package: "btrfs_progs"
+      version: "7.3"
+    - package: "libaio"
+      version: "0.3.113"
+    - package: "libsodium"
+      version: "1.0.22"
+    - package: "userspace_rcu"
+      version: "0.15.7"
+    - package: "libunwind"
+      version: "1.8.3"
+    - package: "valgrind"
+      version: "3.28.0"
+    - package: "bindgen_cli"
+      version: "0.73.2"
+    - package: "bcachefs_tools"
+      version: "1.39.7"
+    # live ISO installer (inert unless booted with splashos.installer),
+    # Settings (+ the system update helper) and problem reporting
+    - package: "splash_installer"
+      version: "0.2.0"
+    - package: "splash_settings"
+      version: "0.1.0"
+    - package: "splash_report"
+      version: "0.1.0"
 
 build:
     - task: change_enviroment
@@ -986,6 +1021,49 @@ build:
           buildmode: 1
         - task: compile
           package: gnome_control_center
+          buildmode: 1
+        # bcachefs / btrfs, the installer, Settings, problem reporting
+        - task: compile
+          package: llvm
+          buildmode: 1
+        - task: compile
+          package: clang
+          buildmode: 1
+        - task: compile
+          package: lzo
+          buildmode: 1
+        - task: compile
+          package: btrfs_progs
+          buildmode: 1
+        - task: compile
+          package: libaio
+          buildmode: 1
+        - task: compile
+          package: libsodium
+          buildmode: 1
+        - task: compile
+          package: userspace_rcu
+          buildmode: 1
+        - task: compile
+          package: libunwind
+          buildmode: 1
+        - task: compile
+          package: valgrind
+          buildmode: 1
+        - task: compile
+          package: bindgen_cli
+          buildmode: 1
+        - task: compile
+          package: bcachefs_tools
+          buildmode: 1
+        - task: compile
+          package: splash_installer
+          buildmode: 1
+        - task: compile
+          package: splash_settings
+          buildmode: 1
+        - task: compile
+          package: splash_report
           buildmode: 1
 
         - task: custom

@@ -1029,3 +1029,50 @@ hplip:
 brlaser:
   url: "https://github.com/Owl-Maintain/brlaser/archive/refs/tags/v{VERSION}.tar.gz"
   subdir: true
+
+# bcachefs/btrfs support (bcachefs-tools needs libclang for bindgen:
+# llvm + clang), the installer, Settings and problem reporting
+llvm:
+  url: "https://github.com/llvm/llvm-project/releases/download/llvmorg-{VERSION}/llvm-project-{VERSION}.src.tar.xz"
+  subdir: true
+clang:
+  url: "https://github.com/llvm/llvm-project/releases/download/llvmorg-{VERSION}/llvm-project-{VERSION}.src.tar.xz"
+  subdir: true
+lzo:
+  url: "https://www.oberhumer.com/opensource/lzo/download/lzo-{VERSION}.tar.gz"
+  subdir: true
+btrfs_progs:
+  url: "https://mirrors.edge.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v{VERSION}.tar.xz"
+  subdir: true
+libaio:
+  url: "https://deb.debian.org/debian/pool/main/liba/libaio/libaio_{VERSION}.orig.tar.gz"
+  subdir: true
+libsodium:
+  url: "https://download.libsodium.org/libsodium/releases/libsodium-{VERSION}.tar.gz"
+  subdir: true
+userspace_rcu:
+  url: "https://lttng.org/files/urcu/userspace-rcu-{VERSION}.tar.bz2"
+  subdir: true
+libunwind:
+  url: "https://github.com/libunwind/libunwind/releases/download/v{VERSION}/libunwind-{VERSION}.tar.gz"
+  subdir: true
+valgrind:
+  url: "https://sourceware.org/pub/valgrind/valgrind-{VERSION}.tar.bz2"
+  subdir: true
+bindgen_cli:
+  url: "https://static.crates.io/crates/bindgen-cli/bindgen-cli-{VERSION}.crate"
+  subdir: true
+  cargo_vendor: true
+bcachefs_tools:
+  url: "https://github.com/koverstreet/bcachefs-tools/archive/refs/tags/v{VERSION}.tar.gz"
+  subdir: true
+  cargo_vendor: true
+splash_installer:
+  url: "https://github.com/MVDW-SplashOS/SplashInstaller/releases/download/v{VERSION}/splash_installer-{VERSION}.tar.xz"
+  subdir: true
+splash_settings:
+  url: "https://github.com/MVDW-SplashOS/SplashSettings/releases/download/v{VERSION}/splash_settings-{VERSION}.tar.xz"
+  subdir: true
+splash_report:
+  url: "https://github.com/MVDW-SplashOS/SplashReport/releases/download/v{VERSION}/splash_report-{VERSION}.tar.xz"
+  subdir: true

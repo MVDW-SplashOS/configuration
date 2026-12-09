@@ -157,7 +157,7 @@ packages:
     - package: "cage"
       version: "0.2.0"
     - package: "splash_boot_manager"
-      version: "0.1.14"
+      version: "0.1.15"
 
     # The picker UI needs at least one font: Pango/GTK 4.16 compute
     # garbage window geometry from a label layout with an empty
@@ -171,6 +171,15 @@ packages:
       version: "1.100.0"
 
     # ---- phase 2: GTK4 + libadwaita stack (packaged - see BuildScripts) ----
+    # Installing queued SplashOS updates (splash-boot-manager
+    # --apply-update): unsquashfs for the image, the out-of-tree bcachefs
+    # kernel module to mount a bcachefs SplashOS partition (buildmode 2 =
+    # module only; btrfs is built into the kernel).
+    - package: "squashfs_tools"
+      version: "4.6.1"
+    - package: "bcachefs_tools"
+      version: "1.39.7"
+
     # glib, pango, cairo, harfbuzz, fribidi, gdk_pixbuf, graphene,
     # fontconfig, freetype, libxml2, wayland, wayland_protocols, libxkbcommon
     # (+ xkeyboard_config data, libpng)
@@ -488,6 +497,14 @@ build:
     #      timing race):
     #        - Super NOT held: kexec the default entry IMMEDIATELY - no
     #          countdown, the graphical stack never starts
+        # update installation (anchors 50, 51)
+        - task: compile
+          package: squashfs_tools
+          buildmode: 1
+        - task: compile
+          package: bcachefs_tools
+          buildmode: 2
+
     #        - Super held: play the splash animation, then open the boot
     #          options UI (splash-boot-manager under cage via seatd), a
     #          console fallback menu if the graphical stack is missing.
@@ -569,6 +586,105 @@ build:
         # loader.conf: default entry id (BLS glob-style, trailing * allowed)
         # and menu timeout in seconds (only used by the graphical UI).
         default=""
+        # ---- graphical session: seatd -> cage (kiosk Wayland) -> "$@" ------
+        # Used by the boot options UI (Super held) and the update page.
+        # Returns cage's exit status (= the app's); the console is taken
+        # back afterwards. stderr + Wayland protocol trace: /run/gbm.err
+        gui_available() {
+            [ -x /usr/bin/splash-boot-manager ] && [ -x /usr/bin/cage ] && [ -x /usr/bin/seatd ]
+        }
+        gui_session() {
+            local status seatd_pid
+            mkdir -p /run
+            export XDG_RUNTIME_DIR=/run
+            # kexec lives in /usr/sbin; without a PATH the app's
+            # execvp falls back to /bin:/usr/bin and the disc picker
+            # reports 'failed to spawn kexec: No such file or
+            # directory'.
+            export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+            # GSK_RENDERER=cairo: the cairo renderer is the only working
+            # one - the client's own EGL on the render node needs the
+            # 'virtio' DRI driver (not built; the kms_swrast fallback
+            # inside the wayland platform also probes virtio and dies).
+            # The wl_shm pool abort from the previous round was the
+            # garbage window size of the fullscreen() racing cage's
+            # configure - the app no longer requests fullscreen itself.
+            export GSK_RENDERER=cairo
+            export GSETTINGS_BACKEND=memory
+            # GTK warns (and slows down) without a machine id.
+            [ -e /etc/machine-id ] || : > /etc/machine-id
+            # NOTE: do NOT export WAYLAND_DISPLAY here - wlroots'
+            # backend autocreation sees it and tries to CONNECT to a
+            # parent compositor (wayland backend) instead of driving
+            # the DRM device directly, which fails with "Could not
+            # connect to remote display". Clients default to the
+            # wayland-0 socket that cage creates anyway.
+            # libinput enumerates input devices through the udev
+            # database: run eudev's udevd before the compositor.
+            # eudev installs udevd to /usr/sbin, not /usr/lib/udev.
+            if [ -x /usr/sbin/udevd ] && [ ! -S /run/udev/control ]; then
+                /usr/sbin/udevd --daemon
+                udevadm trigger --action=add --type=devices 2>/dev/null
+                udevadm settle 2>/dev/null || true
+                # Diagnostics: libinput enumerates input devices from
+                # the udev database (/run/udev/data) - zero records
+                # there means cage starts with no keyboard and the
+                # wlroots no-input-devices check aborts the backend.
+                udev_records=$(ls /run/udev/data 2>/dev/null | wc -l)
+                log "udev: $udev_records device records in /run/udev/data"
+                if [ "$udev_records" -eq 0 ]; then
+                    log "udev: retrying trigger/settle..."
+                    udevadm trigger --action=add 2>/dev/null
+                    udevadm settle 2>/dev/null || true
+                    udev_records=$(ls /run/udev/data 2>/dev/null | wc -l)
+                    log "udev: $udev_records records after retry"
+                fi
+            fi
+            seatd -g root >/run/seatd.log 2>&1 &
+            seatd_pid=$!
+            sleep 1
+            # Foreground cage (no -d): its diagnostics print to the
+            # console instead of vanishing with the daemon.
+            # WAYLAND_DEBUG=1: libwayland's built-in protocol trace -
+            # it is compiled into every libwayland, unlike GDK_DEBUG
+            # which is compiled out of our release-build GTK. The
+            # trace shows the exact xdg configure size cage sends
+            # and the exact wl_shm create_buffer dimensions GTK
+            # uses; a garbage size there makes GDK abort (ftruncate
+            # EINVAL / Cairo 'invalid value (typically too big)').
+            WAYLAND_DEBUG=1 cage -- "$@" 2>/run/gbm.err
+            status=$?
+            kill -TERM "$seatd_pid" 2>/dev/null
+            wait "$seatd_pid" 2>/dev/null
+            # cage owned the DRM output while it ran: take the console back
+            console_restore
+            return $status
+        }
+
+        # ---- queued SplashOS update ----------------------------------------
+        # SplashOS Settings queues an image update on this partition
+        # (/splashos/update/pending, see SplashBootManager src/update.rs);
+        # it is installed here, before anything boots: the new root image
+        # is unpacked onto the SplashOS partition, the new kernel and BLS
+        # entries land in /splashos and /loader. Progress page under cage;
+        # without the graphical stack (or when it fails to come up, the
+        # queue is then still there) the same runs on the console. A failed
+        # update drops the queue and the current system boots.
+        if [ -f /splashos/update/pending ] && [ -x /usr/bin/splash-boot-manager ]; then
+            log "SplashOS update queued - installing it"
+            export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+            if gui_available; then
+                gui_session /usr/bin/splash-boot-manager --apply-update --boot-dir /
+                log "update page exited (status $?)"
+            fi
+            if [ -f /splashos/update/pending ]; then
+                console_restore
+                echo "  Installing the SplashOS update..."
+                /usr/bin/splash-boot-manager --apply-update --console --boot-dir /
+            fi
+            cat /splashos/update/result >>/run/boot.log 2>/dev/null
+        fi
+
         timeout=5
         if [ -r /loader/loader.conf ]; then
             while read -r key value; do
@@ -703,71 +819,10 @@ build:
             # loading; the UI opens as the Apple-style disc picker.
             # --boot-dir /: BLS lives in /loader on this partition.
             # Falls back to the console menu on failure.
-            if [ -x /usr/bin/splash-boot-manager ] && [ -x /usr/bin/cage ] \
-               && [ -x /usr/bin/seatd ]; then
+            if gui_available; then
                 log "Starting the graphical boot options UI..."
-                mkdir -p /run
-                export XDG_RUNTIME_DIR=/run
-                # kexec lives in /usr/sbin; without a PATH the app's
-                # execvp falls back to /bin:/usr/bin and the disc picker
-                # reports 'failed to spawn kexec: No such file or
-                # directory'.
-                export PATH=/usr/sbin:/usr/bin:/sbin:/bin
-                # GSK_RENDERER=cairo: the cairo renderer is the only working
-                # one - the client's own EGL on the render node needs the
-                # 'virtio' DRI driver (not built; the kms_swrast fallback
-                # inside the wayland platform also probes virtio and dies).
-                # The wl_shm pool abort from the previous round was the
-                # garbage window size of the fullscreen() racing cage's
-                # configure - the app no longer requests fullscreen itself.
-                export GSK_RENDERER=cairo
-                export GSETTINGS_BACKEND=memory
-                # GTK warns (and slows down) without a machine id.
-                [ -e /etc/machine-id ] || : > /etc/machine-id
-                # NOTE: do NOT export WAYLAND_DISPLAY here - wlroots'
-                # backend autocreation sees it and tries to CONNECT to a
-                # parent compositor (wayland backend) instead of driving
-                # the DRM device directly, which fails with "Could not
-                # connect to remote display". Clients default to the
-                # wayland-0 socket that cage creates anyway.
-                # libinput enumerates input devices through the udev
-                # database: run eudev's udevd before the compositor.
-                # eudev installs udevd to /usr/sbin, not /usr/lib/udev.
-                if [ -x /usr/sbin/udevd ]; then
-                    /usr/sbin/udevd --daemon
-                    udevadm trigger --action=add --type=devices 2>/dev/null
-                    udevadm settle 2>/dev/null || true
-                    # Diagnostics: libinput enumerates input devices from
-                    # the udev database (/run/udev/data) - zero records
-                    # there means cage starts with no keyboard and the
-                    # wlroots no-input-devices check aborts the backend.
-                    udev_records=$(ls /run/udev/data 2>/dev/null | wc -l)
-                    log "udev: $udev_records device records in /run/udev/data"
-                    if [ "$udev_records" -eq 0 ]; then
-                        log "udev: retrying trigger/settle..."
-                        udevadm trigger --action=add 2>/dev/null
-                        udevadm settle 2>/dev/null || true
-                        udev_records=$(ls /run/udev/data 2>/dev/null | wc -l)
-                        log "udev: $udev_records records after retry"
-                    fi
-                fi
-                seatd -g root >/run/seatd.log 2>&1 &
-                seatd_pid=$!
-                sleep 1
-                # Foreground cage (no -d): its diagnostics print to the
-                # console instead of vanishing with the daemon.
-                # WAYLAND_DEBUG=1: libwayland's built-in protocol trace -
-                # it is compiled into every libwayland, unlike GDK_DEBUG
-                # which is compiled out of our release-build GTK. The
-                # trace shows the exact xdg configure size cage sends
-                # and the exact wl_shm create_buffer dimensions GTK
-                # uses; a garbage size there makes GDK abort (ftruncate
-                # EINVAL / Cairo 'invalid value (typically too big)').
-                WAYLAND_DEBUG=1 cage -- /usr/bin/splash-boot-manager --menu --boot-dir / 2>/run/gbm.err
+                gui_session /usr/bin/splash-boot-manager --menu --boot-dir /
                 gui_status=$?
-                # cage owned the DRM output while it ran: take the console
-                # back before the fallback menu (and its diagnostics) print.
-                console_restore
                 # Print the interesting protocol lines: every xdg
                 # configure (with its size), every shm buffer creation
                 # (with its dimensions), every scale event, plus the
@@ -779,7 +834,6 @@ build:
                 echo "  --- end trace ---"
                 echo "  Graphical UI exited (status $gui_status) , falling back to the console menu."
                 echo
-                kill -TERM "$seatd_pid" 2>/dev/null
             fi
 
             # The console menu below needs fbcon: restore it (idempotent -
