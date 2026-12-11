@@ -5,12 +5,12 @@
 # only holds what is specific to the final image: the desktop user, the
 # persistent-state layout and the boot configuration.
 #
-#   molecule -> distro -> desktop-base -> desktop-gnome -> desktop
+#   molecule -> distro -> desktop-base -> desktop-splash -> desktop
 #
 #   desktop-base   immutable policy, Flatpak (the only package manager),
 #                  AppImage support
-#   desktop-gnome  the graphical session (GNOME for now; replace this
-#                  parentconfig to switch sessions)
+#   desktop-splash the graphical session (Wayfire + splash-shell, greetd
+#                  login screen, Ghostty, Settings)
 #
 # Partition layout of an installed system:
 #
@@ -38,7 +38,7 @@
 # from the factory copy of the image's /var (/usr/share/factory/var).
 # ---------------------------------------------------------------------------
 
-parentconfig: desktop-gnome
+parentconfig: desktop-splash
 
 build:
     # ---- host side: fetch Mozilla's CA list for make-ca --------------------
@@ -182,14 +182,14 @@ build:
         # / is deliberately NOT in fstab: systemd-volatile-root (initrd)
         # already keeps the ext4 lower layer read-only. A `/ ext4 ro` line
         # made systemd-remount-fs remount the *overlay* read-only after
-        # switch-root -> /var/lib read-only -> logind/timesyncd fail -> no GDM.
+        # switch-root -> /var/lib read-only -> logind/timesyncd fail -> no login screen.
         #
         # /var (LABEL=splashos-data) and /var/log (LABEL=splashos-logs) are
         # NOT in fstab: `nofail` only detaches a mount from local-fs.target,
         # but units with RequiresMountsFor=/var (systemd-logind through its
         # StateDirectory, journal flush, ...) still hard-require var.mount.
-        # A missing partition then failed logind -> no seat -> no GDM
-        # greeter. The generator below only creates the mount units when
+        # A missing partition then failed logind -> no seat -> no login
+        # screen. The generator below only creates the mount units when
         # the partition exists, so without it the system boots as a live
         # session on the volatile overlay.
         cat > "$splash_partition_root/etc/fstab" << EOF

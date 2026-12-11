@@ -1,23 +1,22 @@
 # ---------------------------------------------------------------------------
-# SplashOS "desktop-gnome" edition layer  (temporary session)
+# SplashOS "desktop-splash" edition layer: the graphical session
 #
-# GNOME 47 is the desktop session for now; it will be replaced later. It is
-# a layer of its own so replacing it never touches the immutable / Flatpak
-# / AppImage policy (desktop-base.yml) or the image configuration
-# (desktop.yml).
+# The SplashOS desktop: Wayfire (compositor) + splash-shell (top bar,
+# Activities overview, dash, app grid, quick settings; libadwaita
+# layer-shell clients) and its login screen (greetd + cage + splash-shell
+# --greeter). No GNOME session, apps or services are built: Settings is
+# splash-settings, the terminal is Ghostty, and everything else (files,
+# software, ...) comes from Flathub. It is a layer of its own so the
+# session never touches the immutable / Flatpak / AppImage policy
+# (desktop-base.yml) or the image configuration (desktop.yml).
 #
-# Chain: molecule -> distro -> desktop-base -> desktop-gnome -> desktop
-# To swap the session later: add desktop-<session>.yml with
-# `parentconfig: desktop-base` and point desktop.yml's parentconfig at it.
+# Chain: molecule -> distro -> desktop-base -> desktop-splash -> desktop
 #
-# What this layer builds: the SplashOS desktop (Wayfire compositor +
-# splash-shell, a libadwaita GNOME-style shell; GNOME Shell, Mutter, GDM and
-# gnome-session are no longer built), the login screen (greetd + cage +
-# splash-shell --greeter), gnome-settings-daemon, PipeWire audio, NetworkManager,
-# ModemManager, BlueZ, udisks2, printing (CUPS, Avahi, cups-filters,
-# Ghostscript, Gutenprint, HPLIP, brlaser, Samba client), the
-# GNOME portals, Settings, Files (Nautilus), Console and GNOME Software
-# (the Flatpak store). The task list is in dependency order.
+# Also built: PipeWire audio, NetworkManager, ModemManager, BlueZ, udisks2,
+# printing (CUPS, Avahi, cups-filters, Ghostscript, Gutenprint, HPLIP,
+# brlaser, Samba client), the btrfs/bcachefs tools for the installer and
+# the Flatpak portals (xdg-desktop-portal + the GTK backend). The task list
+# is in dependency order.
 #
 # buildmode 2 entries rebuild packages that the bootloader edition builds
 # without GObject-Introspection/X11 (glib, gdk-pixbuf in desktop-base;
@@ -27,9 +26,8 @@
 # NOT built yet (follow-up):
 #   - further vendor drivers (splix, foo2zjs, Epson ESC/P-R, ...) and the
 #     HPLIP Python tools (hp-setup, scanning, fax).
-#   - gnome-initial-setup: the image ships a preconfigured user instead.
-#   - localsearch (file indexer), Xorg session (Wayland only),
-#     gnome-terminal (replaced by GNOME Console).
+#   - a secret service (no keyring daemon: Flatpak apps get no Secret
+#     portal) and xdg-desktop-portal-wlr (screenshots/screencast).
 # ---------------------------------------------------------------------------
 
 parentconfig: desktop-base
@@ -124,7 +122,7 @@ packages:
       version: "1.10.8"
     - package: "pango"
       version: "1.56.3"
-    # Rsvg-2.0 typelib is imported by GNOME Shell at startup
+    # librsvg: the gdk-pixbuf SVG loader (symbolic icons) + Rsvg typelib
     - package: "librsvg"
       version: "2.58.5"
     # libdrm buildmode 2: intel/amdgpu/radeon/nouveau backends (GPU drivers);
@@ -206,8 +204,6 @@ packages:
       version: "47.1"
     - package: "adwaita_icon_theme"
       version: "47.0"
-    - package: "gnome_backgrounds"
-      version: "47.0"
     - package: "dconf"
       version: "0.40.0"
     # ---- TLS + HTTP (trust store: p11-kit/make-ca from desktop-base) ----
@@ -233,14 +229,6 @@ packages:
     - package: "libpwquality"
       version: "1.4.5"
     # ---- secrets / keyring ----
-    - package: "libsecret"
-      version: "0.21.4"
-    - package: "gcr"
-      version: "4.3.0"
-    - package: "gcr3"
-      version: "3.41.2"
-    - package: "gnome_keyring"
-      version: "46.2"
     # ---- audio / media ----
     - package: "alsa_lib"
       version: "1.2.13"
@@ -287,10 +275,6 @@ packages:
       version: "0.8.3"
     - package: "pygobject"
       version: "3.50.0"
-    - package: "geocode_glib"
-      version: "3.26.4"
-    - package: "libgweather"
-      version: "4.4.4"
     - package: "geoclue"
       version: "2.7.2"
     - package: "libnl"
@@ -303,10 +287,6 @@ packages:
       version: "1.50.0"
     - package: "bluez"
       version: "5.79"
-    - package: "gsound"
-      version: "1.0.3"
-    - package: "gnome_bluetooth"
-      version: "47.1"
     # ---- storage: udisks2 (mounting in Files/Shell, disk info in Settings) ----
     # popt: built in desktop-base (efibootmgr)
     - package: "keyutils"
@@ -327,40 +307,18 @@ packages:
       version: "3.2.1"
     - package: "udisks"
       version: "2.10.1"
-    # ---- GNOME libraries ----
-    - package: "gnome_desktop"
-      version: "44.0"
-    - package: "vte"
-      version: "0.78.1"
-    - package: "libgtop"
-      version: "2.41.3"
+    # ---- input methods, portal client library ----
     - package: "ibus"
       version: "1.5.31"
-    - package: "nspr"
-      version: "4.36"
-    - package: "nss"
-      version: "3.107"
-    - package: "libical"
-      version: "3.0.19"
-    - package: "evolution_data_server"
-      version: "3.54.3"
-    - package: "tinysparql"
-      version: "3.8.2"
-    - package: "gnome_autoar"
-      version: "0.4.5"
     - package: "libportal"
       version: "0.8.1"
     # ---- session services ----
-    # (GNOME Shell, Mutter, GDM, gnome-session, gjs and mozjs are no longer
-    # built: the desktop is Wayfire + splash-shell, see below)
     - package: "xwayland"
       version: "24.1.4"
-    - package: "gnome_settings_daemon"
-      version: "47.2"
     # ---- login screen: greetd + cage + splash-shell --greeter -----------
     # cage (wlroots kiosk compositor) shows the libadwaita login screen
     # (splash-shell --greeter; the binary comes with splash_shell below);
-    # greetd handles PAM, logind and the VT, then starts gnome-session.
+    # greetd handles PAM, logind and the VT, then starts splash-session.
     # libseat (seatd package) talks to logind; no seatd daemon runs.
     - package: "seatd"
       version: "0.9.1"
@@ -420,14 +378,14 @@ packages:
     # ---- portals (Flatpak integration) and apps ----
     - package: "xdg_desktop_portal"
       version: "1.20.0"
-    - package: "xdg_desktop_portal_gnome"
-      version: "47.1"
-    - package: "nautilus"
-      version: "47.1"
-    - package: "gnome_console"
-      version: "47.1"
-    - package: "gnome_software"
-      version: "47.2"
+    - package: "xdg_desktop_portal_gtk"
+      version: "1.15.3"
+    # Ghostty, the terminal (Zig; its dependencies are vendored by
+    # SourceStream, zig_fetch in upstream-sources.yml)
+    - package: "zig"
+      version: "0.15.2"
+    - package: "ghostty"
+      version: "1.3.1"
     # ---- printing: CUPS with Avahi discovery, Samba client (SMB printers) ----
     - package: "libdaemon"
       version: "0.14"
@@ -467,25 +425,11 @@ packages:
       version: "3.24.4"
     - package: "brlaser"
       version: "6.2.8"
-    # ---- GNOME Settings and its remaining dependencies ----
-    - package: "librest"
-      version: "0.9.1"
-    - package: "gnome_online_accounts"
-      version: "3.52.2"
+    # ---- mobile broadband (NetworkManager) ----
     - package: "mobile_broadband_provider_info"
       version: "20240407"
     - package: "modemmanager"
       version: "1.22.0"
-    - package: "libnma"
-      version: "1.10.6"
-    - package: "colord_gtk"
-      version: "0.3.1"
-    - package: "tecla"
-      version: "47.0"
-    - package: "krb5"
-      version: "1.22.3"
-    - package: "gnome_control_center"
-      version: "47.2"
 
 build:
     - task: change_enviroment
@@ -737,9 +681,6 @@ build:
           package: adwaita_icon_theme
           buildmode: 1
         - task: compile
-          package: gnome_backgrounds
-          buildmode: 1
-        - task: compile
           package: dconf
           buildmode: 1
         # ---- TLS + HTTP (trust store: p11-kit/make-ca from desktop-base) ----
@@ -775,18 +716,6 @@ build:
           package: libpwquality
           buildmode: 1
         # ---- secrets / keyring ----
-        - task: compile
-          package: libsecret
-          buildmode: 1
-        - task: compile
-          package: gcr
-          buildmode: 1
-        - task: compile
-          package: gcr3
-          buildmode: 1
-        - task: compile
-          package: gnome_keyring
-          buildmode: 1
         # ---- audio / media ----
         - task: compile
           package: alsa_lib
@@ -856,12 +785,6 @@ build:
           package: pygobject
           buildmode: 1
         - task: compile
-          package: geocode_glib
-          buildmode: 1
-        - task: compile
-          package: libgweather
-          buildmode: 1
-        - task: compile
           package: geoclue
           buildmode: 1
         - task: compile
@@ -878,12 +801,6 @@ build:
           buildmode: 1
         - task: compile
           package: bluez
-          buildmode: 1
-        - task: compile
-          package: gsound
-          buildmode: 1
-        - task: compile
-          package: gnome_bluetooth
           buildmode: 1
         # ---- storage: udisks2 (mounting in Files/Shell, disk info in Settings) ----
         - task: compile
@@ -913,36 +830,9 @@ build:
         - task: compile
           package: udisks
           buildmode: 1
-        # ---- GNOME libraries ----
-        - task: compile
-          package: gnome_desktop
-          buildmode: 1
-        - task: compile
-          package: vte
-          buildmode: 1
-        - task: compile
-          package: libgtop
-          buildmode: 1
+        # ---- input methods, portal client library ----
         - task: compile
           package: ibus
-          buildmode: 1
-        - task: compile
-          package: nspr
-          buildmode: 1
-        - task: compile
-          package: nss
-          buildmode: 1
-        - task: compile
-          package: libical
-          buildmode: 1
-        - task: compile
-          package: evolution_data_server
-          buildmode: 1
-        - task: compile
-          package: tinysparql
-          buildmode: 1
-        - task: compile
-          package: gnome_autoar
           buildmode: 1
         - task: compile
           package: libportal
@@ -950,9 +840,6 @@ build:
         # ---- session services ----
         - task: compile
           package: xwayland
-          buildmode: 1
-        - task: compile
-          package: gnome_settings_daemon
           buildmode: 1
         # login screen (cage buildmode 2: CAGE_DEFER_OUTPUTS patch;
         # wlroots buildmode 2: WLR_DRM_KEEP_ACTIVE_CRTCS patch)
@@ -1029,16 +916,13 @@ build:
           package: xdg_desktop_portal
           buildmode: 1
         - task: compile
-          package: xdg_desktop_portal_gnome
+          package: xdg_desktop_portal_gtk
           buildmode: 1
         - task: compile
-          package: nautilus
+          package: zig
           buildmode: 1
         - task: compile
-          package: gnome_console
-          buildmode: 1
-        - task: compile
-          package: gnome_software
+          package: ghostty
           buildmode: 1
         # ---- printing: CUPS with Avahi discovery, Samba client (SMB printers) ----
         - task: compile
@@ -1097,36 +981,12 @@ build:
         - task: compile
           package: brlaser
           buildmode: 1
-        # ---- GNOME Settings and its remaining dependencies ----
-        # rest-1.0: GOA's OAuth/OAuth2 providers (goabackend requires it).
-        - task: compile
-          package: librest
-          buildmode: 1
-        - task: compile
-          package: gnome_online_accounts
-          buildmode: 1
+        # ---- mobile broadband (NetworkManager) ----
         - task: compile
           package: mobile_broadband_provider_info
           buildmode: 1
         - task: compile
           package: modemmanager
-          buildmode: 1
-        - task: compile
-          package: libnma
-          buildmode: 1
-        - task: compile
-          package: colord_gtk
-          buildmode: 1
-        - task: compile
-          package: tecla
-          buildmode: 1
-        # MIT Kerberos: Settings' system/users panels require krb5 (enterprise
-        # login via realmd); there is no option to build without it.
-        - task: compile
-          package: krb5
-          buildmode: 1
-        - task: compile
-          package: gnome_control_center
           buildmode: 1
 
         - task: custom
@@ -1145,6 +1005,17 @@ build:
             cat > /etc/NetworkManager/conf.d/10-splashos-persistent.conf << "EOF"
             [keyfile]
             path=/var/lib/NetworkManager/system-connections
+            EOF
+
+            # ---- portals ------------------------------------------------------
+            # xdg-desktop-portal picks backends by XDG_CURRENT_DESKTOP
+            # (splash-session sets SplashOS): the GTK backend serves file
+            # chooser, settings, print, ...; nothing implements the GNOME-only
+            # ones (screenshot/screencast/secret) yet.
+            install -dv -m755 /usr/share/xdg-desktop-portal
+            cat > /usr/share/xdg-desktop-portal/splashos-portals.conf << "EOF"
+            [preferred]
+            default=gtk
             EOF
 
             # ---- per-user services (all users) --------------------------------

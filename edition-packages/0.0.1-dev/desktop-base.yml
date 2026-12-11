@@ -4,9 +4,9 @@
 # Session-independent part of the desktop: the immutable OS policy, Flatpak
 # as the ONLY package manager, and AppImage support.
 #
-# Chain: molecule -> distro -> desktop-base -> desktop-gnome -> desktop
+# Chain: molecule -> distro -> desktop-base -> desktop-splash -> desktop
 #
-# The graphical session (GNOME for now) is a separate layer on top of this
+# The graphical session (desktop-splash) is a separate layer on top of this
 # one, so it can be replaced without touching anything here. A future
 # session layer only has to chain on desktop-base.
 #
@@ -32,14 +32,14 @@ parentconfig: distro
 packages:
 # ---- shared GLib / metadata base ------------------------------------
     # flatpak hard-requires glib, libxml2, libcurl, appstream, gdk-pixbuf
-    # and json-glib. They used to live in desktop-gnome; they are here so
+    # and json-glib. They used to live in the session layer; they are here so
     # the Flatpak base works under any session layer.
     - package: "libpng"
       version: "1.6.47"
     - package: "glib"
       version: "2.84.4"
     # glib is built twice: without GI, then again with GI once
-    # gobject-introspection exists (GNOME Shell runs on typelibs).
+    # gobject-introspection exists (for the typelibs of the GTK stack).
     - package: "gobject_introspection"
       version: "1.84.0"
     - package: "libxml2"

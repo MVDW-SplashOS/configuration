@@ -590,7 +590,7 @@ flatpak:
   url: "https://github.com/flatpak/flatpak/releases/download/{VERSION}/flatpak-{VERSION}.tar.xz"
   subdir: true
 
-# --- desktop-gnome: GNOME session and its dependency closure --------------
+# --- desktop-splash: session dependencies (GNOME-era entries stay for reference) -
 cmake:
   url: "https://cmake.org/files/v{VERSION_MAJOR}.{VERSION_MINOR}/cmake-{VERSION}.tar.gz"
   subdir: true
@@ -815,6 +815,20 @@ xdg_desktop_portal:
 xdg_desktop_portal_gnome:
   url: "https://download.gnome.org/sources/xdg-desktop-portal-gnome/{VERSION_MAJOR}/xdg-desktop-portal-gnome-{VERSION}.tar.xz"
   subdir: true
+xdg_desktop_portal_gtk:
+  url: "https://github.com/flatpak/xdg-desktop-portal-gtk/releases/download/{VERSION}/xdg-desktop-portal-gtk-{VERSION}.tar.xz"
+  subdir: true
+# Zig: the official pre-built static toolchain (like rust), to build Ghostty.
+zig:
+  url: "https://ziglang.org/download/{VERSION}/zig-x86_64-linux-{VERSION}.tar.xz"
+  subdir: true
+# Ghostty, the terminal. zig build fetches its dependencies at build time;
+# zig_fetch (the Zig version the release needs) makes the repack vendor
+# them into <source>/zig-cache, so the chroot build is offline.
+ghostty:
+  url: "https://release.files.ghostty.org/{VERSION}/ghostty-{VERSION}.tar.gz"
+  subdir: true
+  zig_fetch: "0.15.2"
 pipewire:
   url: "https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/{VERSION}/pipewire-{VERSION}.tar.gz"
   subdir: true
@@ -930,7 +944,7 @@ libxcvt:
   url: "https://www.x.org/pub/individual/lib/libxcvt-{VERSION}.tar.xz"
   subdir: true
 
-# --- desktop-gnome: GNOME Settings (gnome-control-center) + printing ------
+# --- desktop-splash: printing (and GNOME-era entries no longer built) -----
 cups:
   url: "https://github.com/OpenPrinting/cups/releases/download/v{VERSION}/cups-{VERSION}-source.tar.gz"
   subdir: true
@@ -1022,7 +1036,7 @@ gnome_control_center:
   url: "https://download.gnome.org/sources/gnome-control-center/{VERSION_MAJOR}/gnome-control-center-{VERSION}.tar.xz"
   subdir: true
 
-# --- desktop-gnome: print filters (OpenPrinting 2.x) -------------------------
+# --- desktop-splash: print filters (OpenPrinting 2.x) -------------------------
 openjpeg:
   url: "https://github.com/uclouvain/openjpeg/archive/v{VERSION}/openjpeg-{VERSION}.tar.gz"
   subdir: true
@@ -1052,7 +1066,7 @@ cups_browsed:
   url: "https://github.com/OpenPrinting/cups-browsed/releases/download/{VERSION}/cups-browsed-{VERSION}.tar.xz"
   subdir: true
 
-# --- desktop-gnome: vendor printer drivers ------------------------------------
+# --- desktop-splash: vendor printer drivers ------------------------------------
 gutenprint:
   url: "https://downloads.sourceforge.net/gimp-print/gutenprint-{VERSION}.tar.xz"
   subdir: true
