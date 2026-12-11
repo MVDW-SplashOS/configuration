@@ -10,8 +10,10 @@
 # To swap the session later: add desktop-<session>.yml with
 # `parentconfig: desktop-base` and point desktop.yml's parentconfig at it.
 #
-# What this layer builds: GNOME Shell on Mutter (Wayland + Xwayland), GDM,
-# gnome-settings-daemon, gnome-session, PipeWire audio, NetworkManager,
+# What this layer builds: the SplashOS desktop (Wayfire compositor +
+# splash-shell, a libadwaita GNOME-style shell; GNOME Shell, Mutter, GDM and
+# gnome-session are no longer built), the login screen (greetd + cage +
+# splash-shell --greeter), gnome-settings-daemon, PipeWire audio, NetworkManager,
 # ModemManager, BlueZ, udisks2, printing (CUPS, Avahi, cups-filters,
 # Ghostscript, Gutenprint, HPLIP, brlaser, Samba client), the
 # GNOME portals, Settings, Files (Nautilus), Console and GNOME Software
@@ -125,6 +127,10 @@ packages:
     # Rsvg-2.0 typelib is imported by GNOME Shell at startup
     - package: "librsvg"
       version: "2.58.5"
+    # libdrm buildmode 2: intel/amdgpu/radeon/nouveau backends (GPU drivers);
+    # its Intel backend needs libpciaccess
+    - package: "libpciaccess"
+      version: "0.18.1"
     - package: "libdrm"
       version: "2.4.125"
     - package: "wayland"
@@ -145,6 +151,21 @@ packages:
       version: "1.3.9"
     - package: "pyyaml"
       version: "6.0.2"
+    # LLVM before mesa: llvmpipe (fast CPU rendering when there is no GPU
+    # acceleration) and radeonsi need it. clang + SPIR-V tools + libclc:
+    # Mesa's intel-clc (internal shaders of the Intel drivers iris/crocus).
+    - package: "llvm"
+      version: "19.1.7"
+    - package: "clang"
+      version: "19.1.7"
+    - package: "spirv_headers"
+      version: "1.4.363.0"
+    - package: "spirv_tools"
+      version: "1.4.363.0"
+    - package: "spirv_llvm_translator"
+      version: "19.1.23"
+    - package: "libclc"
+      version: "19.1.7"
     - package: "mesa"
       version: "25.0.1"
     - package: "libepoxy"
@@ -162,7 +183,8 @@ packages:
       version: "3.24.43"
     - package: "gtk4"
       version: "4.16.12"
-    - package: "libadwaita"
+    # SplashAdwaita: libadwaita 1.6.2 with the SplashOS components (drop-in)
+    - package: "splash_adwaita"
       version: "1.6.2"
     # ---- input / display data ----
     - package: "libevdev"
@@ -286,8 +308,7 @@ packages:
     - package: "gnome_bluetooth"
       version: "47.1"
     # ---- storage: udisks2 (mounting in Files/Shell, disk info in Settings) ----
-    - package: "popt"
-      version: "1.19"
+    # popt: built in desktop-base (efibootmgr)
     - package: "keyutils"
       version: "1.6.3"
     - package: "json_c"
@@ -329,23 +350,73 @@ packages:
       version: "0.4.5"
     - package: "libportal"
       version: "0.8.1"
-    # ---- the session ----
-    - package: "mozjs"
-      version: "128.5.1esr"
-    - package: "gjs"
-      version: "1.82.1"
+    # ---- session services ----
+    # (GNOME Shell, Mutter, GDM, gnome-session, gjs and mozjs are no longer
+    # built: the desktop is Wayfire + splash-shell, see below)
     - package: "xwayland"
       version: "24.1.4"
-    - package: "mutter"
-      version: "47.2"
-    - package: "gnome_shell"
-      version: "47.2"
     - package: "gnome_settings_daemon"
       version: "47.2"
-    - package: "gnome_session"
-      version: "47.0.1"
-    - package: "gdm"
-      version: "47.0"
+    # ---- login screen: greetd + cage + splash-shell --greeter -----------
+    # cage (wlroots kiosk compositor) shows the libadwaita login screen
+    # (splash-shell --greeter; the binary comes with splash_shell below);
+    # greetd handles PAM, logind and the VT, then starts gnome-session.
+    # libseat (seatd package) talks to logind; no seatd daemon runs.
+    - package: "seatd"
+      version: "0.9.1"
+    - package: "libliftoff"
+      version: "0.5.0"
+    - package: "wlroots"
+      version: "0.18.2"
+    - package: "cage"
+      version: "0.2.0"
+    - package: "greetd"
+      version: "0.10.3"
+    # file systems the installer offers for SplashOS (root, logs, data):
+    # btrfs (kernel built-in) and bcachefs (default; out-of-tree module
+    # built by bcachefs_tools against the kernel's build tree, which also
+    # regenerates the initramfs with it). valgrind: client headers only.
+    - package: "lzo"
+      version: "2.10"
+    - package: "btrfs_progs"
+      version: "7.3"
+    - package: "libaio"
+      version: "0.3.113"
+    - package: "libsodium"
+      version: "1.0.22"
+    - package: "userspace_rcu"
+      version: "0.15.7"
+    - package: "libunwind"
+      version: "1.8.3"
+    - package: "valgrind"
+      version: "3.28.0"
+    - package: "bindgen_cli"
+      version: "0.73.2"
+    - package: "bcachefs_tools"
+      version: "1.39.7"
+    # live ISO installer (inert unless booted with splashos.installer)
+    - package: "splash_installer"
+      version: "0.2.0"
+    # Settings (+ its update helper) and problem reporting
+    - package: "splash_settings"
+      version: "0.1.0"
+    - package: "splash_report"
+      version: "0.1.0"
+    # ---- the desktop: Wayfire + splash-shell -------------------------------
+    # Wayfire builds its bundled wlroots 0.19 / wf-config (the image's wlroots
+    # is 0.18 for cage; versioned installs coexist). yyjson replaces its git
+    # wrap (offline chroot), glm is header-only. splash-shell (top bar,
+    # overview, dash, app grid) is a set of gtk4-layer-shell clients.
+    - package: "yyjson"
+      version: "0.13.0"
+    - package: "glm"
+      version: "1.0.3"
+    - package: "wayfire"
+      version: "0.10.1"
+    - package: "gtk4_layer_shell"
+      version: "1.3.0"
+    - package: "splash_shell"
+      version: "0.1.0"
     # ---- portals (Flatpak integration) and apps ----
     - package: "xdg_desktop_portal"
       version: "1.20.0"
@@ -415,41 +486,6 @@ packages:
       version: "1.22.3"
     - package: "gnome_control_center"
       version: "47.2"
-    # ---- bcachefs (default) / btrfs root filesystems ----------------------
-    # bcachefs is out of mainline since 6.18: bcachefs-tools builds the
-    # mount helper and the out-of-tree kernel module (dracut adds it to the
-    # initramfs). Its Rust part generates bindings with bindgen, which needs
-    # libclang: llvm + clang (built after mesa, which keeps its own config).
-    - package: "llvm"
-      version: "19.1.7"
-    - package: "clang"
-      version: "19.1.7"
-    - package: "lzo"
-      version: "2.10"
-    - package: "btrfs_progs"
-      version: "7.3"
-    - package: "libaio"
-      version: "0.3.113"
-    - package: "libsodium"
-      version: "1.0.22"
-    - package: "userspace_rcu"
-      version: "0.15.7"
-    - package: "libunwind"
-      version: "1.8.3"
-    - package: "valgrind"
-      version: "3.28.0"
-    - package: "bindgen_cli"
-      version: "0.73.2"
-    - package: "bcachefs_tools"
-      version: "1.39.7"
-    # live ISO installer (inert unless booted with splashos.installer),
-    # Settings (+ the system update helper) and problem reporting
-    - package: "splash_installer"
-      version: "0.2.0"
-    - package: "splash_settings"
-      version: "0.1.0"
-    - package: "splash_report"
-      version: "0.1.0"
 
 build:
     - task: change_enviroment
@@ -593,8 +629,11 @@ build:
           package: librsvg
           buildmode: 1
         - task: compile
-          package: libdrm
+          package: libpciaccess
           buildmode: 1
+        - task: compile
+          package: libdrm
+          buildmode: 2
         - task: compile
           package: wayland
           buildmode: 1
@@ -623,6 +662,24 @@ build:
           package: pyyaml
           buildmode: 1
         - task: compile
+          package: llvm
+          buildmode: 1
+        - task: compile
+          package: clang
+          buildmode: 1
+        - task: compile
+          package: spirv_headers
+          buildmode: 1
+        - task: compile
+          package: spirv_tools
+          buildmode: 1
+        - task: compile
+          package: spirv_llvm_translator
+          buildmode: 1
+        - task: compile
+          package: libclc
+          buildmode: 1
+        - task: compile
           package: mesa
           buildmode: 2
         - task: compile
@@ -648,7 +705,7 @@ build:
           package: gtk4
           buildmode: 2
         - task: compile
-          package: libadwaita
+          package: splash_adwaita
           buildmode: 1
         # ---- input / display data ----
         - task: compile
@@ -830,9 +887,6 @@ build:
           buildmode: 1
         # ---- storage: udisks2 (mounting in Files/Shell, disk info in Settings) ----
         - task: compile
-          package: popt
-          buildmode: 1
-        - task: compile
           package: keyutils
           buildmode: 1
         - task: compile
@@ -893,30 +947,82 @@ build:
         - task: compile
           package: libportal
           buildmode: 1
-        # ---- the session ----
-        - task: compile
-          package: mozjs
-          buildmode: 1
-        - task: compile
-          package: gjs
-          buildmode: 1
+        # ---- session services ----
         - task: compile
           package: xwayland
           buildmode: 1
         - task: compile
-          package: mutter
-          buildmode: 1
-        - task: compile
-          package: gnome_shell
-          buildmode: 1
-        - task: compile
           package: gnome_settings_daemon
           buildmode: 1
+        # login screen (cage buildmode 2: CAGE_DEFER_OUTPUTS patch;
+        # wlroots buildmode 2: WLR_DRM_KEEP_ACTIVE_CRTCS patch)
         - task: compile
-          package: gnome_session
+          package: seatd
           buildmode: 1
         - task: compile
-          package: gdm
+          package: libliftoff
+          buildmode: 1
+        - task: compile
+          package: wlroots
+          buildmode: 2
+        - task: compile
+          package: cage
+          buildmode: 2
+        - task: compile
+          package: greetd
+          buildmode: 1
+        # file systems for the installer: btrfs-progs, bcachefs-tools + module
+        - task: compile
+          package: lzo
+          buildmode: 1
+        - task: compile
+          package: btrfs_progs
+          buildmode: 1
+        - task: compile
+          package: libaio
+          buildmode: 1
+        - task: compile
+          package: libsodium
+          buildmode: 1
+        - task: compile
+          package: userspace_rcu
+          buildmode: 1
+        - task: compile
+          package: libunwind
+          buildmode: 1
+        - task: compile
+          package: valgrind
+          buildmode: 1
+        - task: compile
+          package: bindgen_cli
+          buildmode: 1
+        - task: compile
+          package: bcachefs_tools
+          buildmode: 1
+        - task: compile
+          package: splash_installer
+          buildmode: 1
+        - task: compile
+          package: splash_settings
+          buildmode: 1
+        - task: compile
+          package: splash_report
+          buildmode: 1
+        # the desktop: Wayfire + splash-shell
+        - task: compile
+          package: yyjson
+          buildmode: 1
+        - task: compile
+          package: glm
+          buildmode: 1
+        - task: compile
+          package: wayfire
+          buildmode: 1
+        - task: compile
+          package: gtk4_layer_shell
+          buildmode: 1
+        - task: compile
+          package: splash_shell
           buildmode: 1
         # ---- portals (Flatpak integration) and apps ----
         - task: compile
@@ -1022,49 +1128,6 @@ build:
         - task: compile
           package: gnome_control_center
           buildmode: 1
-        # bcachefs / btrfs, the installer, Settings, problem reporting
-        - task: compile
-          package: llvm
-          buildmode: 1
-        - task: compile
-          package: clang
-          buildmode: 1
-        - task: compile
-          package: lzo
-          buildmode: 1
-        - task: compile
-          package: btrfs_progs
-          buildmode: 1
-        - task: compile
-          package: libaio
-          buildmode: 1
-        - task: compile
-          package: libsodium
-          buildmode: 1
-        - task: compile
-          package: userspace_rcu
-          buildmode: 1
-        - task: compile
-          package: libunwind
-          buildmode: 1
-        - task: compile
-          package: valgrind
-          buildmode: 1
-        - task: compile
-          package: bindgen_cli
-          buildmode: 1
-        - task: compile
-          package: bcachefs_tools
-          buildmode: 1
-        - task: compile
-          package: splash_installer
-          buildmode: 1
-        - task: compile
-          package: splash_settings
-          buildmode: 1
-        - task: compile
-          package: splash_report
-          buildmode: 1
 
         - task: custom
           commands:
@@ -1103,36 +1166,50 @@ build:
             fc-cache -f || true
             ldconfig
 
-            # ---- GNOME login -------------------------------------------------
-            install -dv -m755 /etc/gdm
-            cat > /etc/gdm/custom.conf << "EOF"
-            [daemon]
-            AutomaticLoginEnable=True
-            AutomaticLogin=splash
-            WaylandEnable=true
+            # ---- login screen (greetd + cage + splash-shell --greeter) -------
+            # greetd runs splash-shell --greeter in cage on VT1 and starts the
+            # desktop (splash-session: Wayfire + splash-shell).
+            # CAGE_DEFER_OUTPUTS keeps the boot screen up until the greeter's
+            # first frame (identical to it) replaces it, then the login form
+            # fades in. WLR_DRM_KEEP_ACTIVE_CRTCS (wlroots buildmode 2) stops
+            # wlroots from switching the lit CRTC off at startup, which would
+            # blank the screen until that first frame.
+            # -d: no client-side decorations, -s: allow VT switch.
+            # systemd-cat: cage/greeter logs go to the journal, not the VT
+            # (they would show on the console when cage exits at login).
+            # render-env (splash_shell) switches GTK to its cairo renderer on
+            # software rendering, which is much faster there than GL.
+            # cage gets its DRM/input devices from logind (libseat), so the
+            # greeter account needs no device groups.
+            getent group greeter >/dev/null || groupadd -r greeter
+            getent passwd greeter >/dev/null || \
+                useradd -r -g greeter -d /var/lib/greeter \
+                        -s /usr/sbin/nologin -c "Login screen" greeter
+            cat > /usr/lib/tmpfiles.d/greeter.conf << "EOF"
+            d /var/lib/greeter 0750 greeter greeter -
+            EOF
+            install -dv -m750 -o greeter -g greeter /var/lib/greeter
 
-            [security]
+            install -dv -m755 /etc/greetd
+            cat > /etc/greetd/config.toml << "EOF"
+            [terminal]
+            vt = 1
 
-            [xdmcp]
-
-            [chooser]
-
-            [debug]
-            # Development image: log GDM/session start-up details to the
-            # journal (persistent on LABEL=splashos-logs).
-            Enable=true
+            [default_session]
+            command = "sh -c '. /usr/share/splashos/render-env; exec systemd-cat --identifier=cage env CAGE_DEFER_OUTPUTS=1 WLR_DRM_KEEP_ACTIVE_CRTCS=1 cage -d -s -- splash-shell --greeter'"
+            user = "greeter"
             EOF
 
-            # GDM's home/state dir. The image root is read-only and the gdm
-            # build does not create it, so let tmpfiles make it on every boot
-            # (persistent /var or volatile overlay alike), and create it now
-            # so the factory /var copy carries it too.
-            cat > /usr/lib/tmpfiles.d/gdm.conf << "EOF"
-            d /var/lib/gdm 1770 gdm gdm -
-            d /var/lib/gdm/.local 0700 gdm gdm -
-            d /var/lib/gdm/.local/share 0700 gdm gdm -
+            # The image of the day (login screen + desktop background):
+            # fetched by splash-greeter-wallpaper.service (splash-shell
+            # --update-wallpaper) as the greeter user,
+            # readable by everyone.
+            cat > /usr/lib/tmpfiles.d/splashos-wallpaper.conf << "EOF"
+            d /var/lib/splashos 0755 root root -
+            d /var/lib/splashos/wallpaper 0755 greeter greeter -
             EOF
-            install -dv -m1770 -o gdm -g gdm /var/lib/gdm
+            install -dv -m755 /var/lib/splashos
+            install -dv -m755 -o greeter -g greeter /var/lib/splashos/wallpaper
 
-            systemctl enable gdm.service
+            systemctl enable greetd.service
             systemctl set-default graphical.target

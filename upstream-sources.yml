@@ -385,8 +385,19 @@ gtk4:
 libadwaita:
   url: "https://download.gnome.org/sources/libadwaita/{VERSION_MAJOR}.{VERSION_MINOR}/libadwaita-{VERSION}.tar.xz"
   subdir: true
+# SplashOS libadwaita fork (desktop edition): libadwaita + the SplashOS
+# components. Its GitHub Action publishes the source tarball.
+splash_adwaita:
+  url: "https://github.com/MVDW-SplashOS/SplashAdwaita/releases/download/v{VERSION}/splash_adwaita-{VERSION}.tar.xz"
+  subdir: true
 mako:
   url: "https://pypi.org/packages/source/M/Mako/mako-{VERSION}.tar.gz"
+  subdir: true
+# LLVM for Mesa (llvmpipe; AMDGPU target for radeonsi later). The
+# llvm-project monorepo tarball: llvm/ needs the cmake/ and third-party/
+# directories next to it.
+llvm:
+  url: "https://github.com/llvm/llvm-project/releases/download/llvmorg-{VERSION}/llvm-project-{VERSION}.src.tar.xz"
   subdir: true
 mesa:
   url: "https://archive.mesa3d.org/mesa-{VERSION}.tar.xz"
@@ -428,6 +439,30 @@ cage:
 # publishes the new release.
 splash_boot_manager:
   url: "https://github.com/MVDW-SplashOS/SplashBootManager/releases/download/v{VERSION}/splash_boot_manager-{VERSION}.tar.xz"
+  subdir: true
+# greetd login daemon. Rust; the archive does not ship its crates, so
+# SourceStream vendors them at repack time.
+greetd:
+  url: "https://git.sr.ht/~kennylevinsen/greetd/archive/{VERSION}.tar.gz"
+  subdir: true
+  cargo_vendor: true
+# ---- SplashOS desktop (Wayfire + splash-shell) ----------------------------
+wayfire:
+  url: "https://github.com/WayfireWM/wayfire/releases/download/v{VERSION}/wayfire-{VERSION}.tar.xz"
+  subdir: true
+yyjson:
+  url: "https://github.com/ibireme/yyjson/archive/refs/tags/{VERSION}.tar.gz"
+  subdir: true
+glm:
+  url: "https://github.com/g-truc/glm/archive/refs/tags/{VERSION}.tar.gz"
+  subdir: true
+gtk4_layer_shell:
+  url: "https://github.com/wmww/gtk4-layer-shell/archive/refs/tags/v{VERSION}.tar.gz"
+  subdir: true
+# SplashOS desktop shell (top bar, overview, dash, app grid) + session +
+# login screen (splash-shell --greeter; one binary, one package).
+splash_shell:
+  url: "https://github.com/MVDW-SplashOS/SplashShell/releases/download/v{VERSION}/splash_shell-{VERSION}.tar.xz"
   subdir: true
 # SplashOS boot screen (desktop edition): static logo + progress bar.
 splash_boot_screen:
@@ -1030,20 +1065,54 @@ brlaser:
   url: "https://github.com/Owl-Maintain/brlaser/archive/refs/tags/v{VERSION}.tar.gz"
   subdir: true
 
-# bcachefs/btrfs support (bcachefs-tools needs libclang for bindgen:
-# llvm + clang), the installer, Settings and problem reporting
-llvm:
-  url: "https://github.com/llvm/llvm-project/releases/download/llvmorg-{VERSION}/llvm-project-{VERSION}.src.tar.xz"
+linux_firmware:
+  url: "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-{VERSION}.tar.xz"
+  subdir: true
+
+dosfstools:
+  url: "https://github.com/dosfstools/dosfstools/releases/download/v{VERSION}/dosfstools-{VERSION}.tar.gz"
+  subdir: true
+
+# SplashOS installer (live ISO). Crates vendored in the release tarball.
+splash_installer:
+  url: "https://github.com/MVDW-SplashOS/SplashInstaller/releases/download/v{VERSION}/splash_installer-{VERSION}.tar.xz"
+  subdir: true
+splash_settings:
+  url: "https://github.com/MVDW-SplashOS/SplashSettings/releases/download/v{VERSION}/splash_settings-{VERSION}.tar.xz"
+  subdir: true
+splash_report:
+  url: "https://github.com/MVDW-SplashOS/SplashReport/releases/download/v{VERSION}/splash_report-{VERSION}.tar.xz"
+  subdir: true
+
+# Mesa GPU drivers (desktop): libdrm's Intel backend + intel-clc toolchain.
+# clang and libclc come from the same LLVM monorepo tarball as llvm.
+libpciaccess:
+  url: "https://www.x.org/pub/individual/lib/libpciaccess-{VERSION}.tar.xz"
   subdir: true
 clang:
   url: "https://github.com/llvm/llvm-project/releases/download/llvmorg-{VERSION}/llvm-project-{VERSION}.src.tar.xz"
   subdir: true
+libclc:
+  url: "https://github.com/llvm/llvm-project/releases/download/llvmorg-{VERSION}/llvm-project-{VERSION}.src.tar.xz"
+  subdir: true
+spirv_headers:
+  url: "https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-{VERSION}.tar.gz"
+  subdir: true
+spirv_tools:
+  url: "https://github.com/KhronosGroup/SPIRV-Tools/archive/refs/tags/vulkan-sdk-{VERSION}.tar.gz"
+  subdir: true
+spirv_llvm_translator:
+  url: "https://github.com/KhronosGroup/SPIRV-LLVM-Translator/archive/refs/tags/v{VERSION}.tar.gz"
+  subdir: true
+
+# ---- installer file systems (btrfs, bcachefs) --------------------------------
 lzo:
   url: "https://www.oberhumer.com/opensource/lzo/download/lzo-{VERSION}.tar.gz"
   subdir: true
 btrfs_progs:
   url: "https://mirrors.edge.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v{VERSION}.tar.xz"
   subdir: true
+# pagure.io no longer serves release tarballs; Debian keeps the pristine one
 libaio:
   url: "https://deb.debian.org/debian/pool/main/liba/libaio/libaio_{VERSION}.orig.tar.gz"
   subdir: true
@@ -1059,20 +1128,14 @@ libunwind:
 valgrind:
   url: "https://sourceware.org/pub/valgrind/valgrind-{VERSION}.tar.bz2"
   subdir: true
+# a .crate is a gzipped tarball with the lock file (top dir bindgen-cli-<v>)
 bindgen_cli:
   url: "https://static.crates.io/crates/bindgen-cli/bindgen-cli-{VERSION}.crate"
   subdir: true
   cargo_vendor: true
+# bcachefs is out of mainline since Linux 6.18: the tools tarball carries
+# the kernel module source too (dkms/, fs/). Crates vendored at repack time.
 bcachefs_tools:
   url: "https://github.com/koverstreet/bcachefs-tools/archive/refs/tags/v{VERSION}.tar.gz"
   subdir: true
   cargo_vendor: true
-splash_installer:
-  url: "https://github.com/MVDW-SplashOS/SplashInstaller/releases/download/v{VERSION}/splash_installer-{VERSION}.tar.xz"
-  subdir: true
-splash_settings:
-  url: "https://github.com/MVDW-SplashOS/SplashSettings/releases/download/v{VERSION}/splash_settings-{VERSION}.tar.xz"
-  subdir: true
-splash_report:
-  url: "https://github.com/MVDW-SplashOS/SplashReport/releases/download/v{VERSION}/splash_report-{VERSION}.tar.xz"
-  subdir: true

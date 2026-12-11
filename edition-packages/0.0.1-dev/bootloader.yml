@@ -100,6 +100,12 @@ packages:
       version: "1.3.9"
     - package: "pyyaml"
       version: "6.0.2"
+    # CMake + LLVM before mesa: llvmpipe (fast CPU rendering for the boot
+    # manager UI instead of softpipe)
+    - package: "cmake"
+      version: "4.4.5"
+    - package: "llvm"
+      version: "19.1.7"
     - package: "mesa"
       version: "25.0.1"
     - package: "libepoxy"
@@ -165,12 +171,6 @@ packages:
     - package: "dejavu_fonts"
       version: "2.37"
 
-    # ---- toolchain: rust for splash-boot-manager (phase 3, Rust/GTK4) -----
-    # Bootstrap install of pre-built rustc/cargo binaries (no compilation).
-    - package: "rust"
-      version: "1.100.0"
-
-    # ---- phase 2: GTK4 + libadwaita stack (packaged - see BuildScripts) ----
     # Installing queued SplashOS updates (splash-boot-manager
     # --apply-update): unsquashfs for the image, the out-of-tree bcachefs
     # kernel module to mount a bcachefs SplashOS partition (buildmode 2 =
@@ -180,6 +180,12 @@ packages:
     - package: "bcachefs_tools"
       version: "1.39.7"
 
+    # ---- toolchain: rust for splash-boot-manager (phase 3, Rust/GTK4) -----
+    # Bootstrap install of pre-built rustc/cargo binaries (no compilation).
+    - package: "rust"
+      version: "1.100.0"
+
+    # ---- phase 2: GTK4 + libadwaita stack (packaged - see BuildScripts) ----
     # glib, pango, cairo, harfbuzz, fribidi, gdk_pixbuf, graphene,
     # fontconfig, freetype, libxml2, wayland, wayland_protocols, libxkbcommon
     # (+ xkeyboard_config data, libpng)
@@ -385,6 +391,12 @@ build:
           buildmode: 1
 
         - task: compile
+          package: cmake
+          buildmode: 1
+        - task: compile
+          package: llvm
+          buildmode: 1
+        - task: compile
           package: mesa
           buildmode: 1
 
@@ -485,6 +497,14 @@ build:
           package: dejavu_fonts
           buildmode: 1
 
+        # update installation (anchors 50, 51)
+        - task: compile
+          package: squashfs_tools
+          buildmode: 1
+        - task: compile
+          package: bcachefs_tools
+          buildmode: 2
+
     # Phase 1 host-side: dev boot core for the boot manager itself. The
     # kernel boots root=<this partition> ro; no initramfs, no GRUB on the
     # target (the manager IS the menu).
@@ -497,14 +517,6 @@ build:
     #      timing race):
     #        - Super NOT held: kexec the default entry IMMEDIATELY - no
     #          countdown, the graphical stack never starts
-        # update installation (anchors 50, 51)
-        - task: compile
-          package: squashfs_tools
-          buildmode: 1
-        - task: compile
-          package: bcachefs_tools
-          buildmode: 2
-
     #        - Super held: play the splash animation, then open the boot
     #          options UI (splash-boot-manager under cage via seatd), a
     #          console fallback menu if the graphical stack is missing.
@@ -574,18 +586,6 @@ build:
             printf '\033[H\033[2J' >/dev/tty1 2>/dev/null
         }
 
-        # ---- BLS boot tree ------------------------------------------------
-        shopt -s nullglob
-        entries=(/loader/entries/*.conf)
-        shopt -u nullglob
-        if [ ${#entries[@]} -eq 0 ]; then
-            echo "  No BLS entries under /loader/entries, dropping to a rescue shell."
-            exec /bin/bash
-        fi
-
-        # loader.conf: default entry id (BLS glob-style, trailing * allowed)
-        # and menu timeout in seconds (only used by the graphical UI).
-        default=""
         # ---- graphical session: seatd -> cage (kiosk Wayland) -> "$@" ------
         # Used by the boot options UI (Super held) and the update page.
         # Returns cage's exit status (= the app's); the console is taken
@@ -685,6 +685,18 @@ build:
             cat /splashos/update/result >>/run/boot.log 2>/dev/null
         fi
 
+        # ---- BLS boot tree ------------------------------------------------
+        shopt -s nullglob
+        entries=(/loader/entries/*.conf)
+        shopt -u nullglob
+        if [ ${#entries[@]} -eq 0 ]; then
+            echo "  No BLS entries under /loader/entries, dropping to a rescue shell."
+            exec /bin/bash
+        fi
+
+        # loader.conf: default entry id (BLS glob-style, trailing * allowed)
+        # and menu timeout in seconds (only used by the graphical UI).
+        default=""
         timeout=5
         if [ -r /loader/loader.conf ]; then
             while read -r key value; do

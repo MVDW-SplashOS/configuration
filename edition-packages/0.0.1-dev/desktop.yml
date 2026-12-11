@@ -205,6 +205,9 @@ build:
         # No Type=: mount(8) detects it (the installer formats them as
         # bcachefs or btrfs; mount.bcachefs comes with bcachefs-tools).
         out="${1:-/run/systemd/generator}"
+        # Live ISO (dracut rd.live.image): never mount the data/logs
+        # partitions of a SplashOS installed on this machine's disks.
+        grep -qw rd.live.image /proc/cmdline && exit 0
         mkdir -p "$out/local-fs.target.requires"
         add_mount() {   # label  where  unit
             # by-label links come from the initramfs udev; fall back to
@@ -248,7 +251,7 @@ build:
         set timeout=5
         menuentry "SplashOS 0.0.1-dev Desktop (Kokomi)" {
             # No nomodeset: the 7.1.8 kernel has FRAMEBUFFER_CONSOLE, and
-            # GNOME Shell/mutter need KMS. vt.global_cursor_default=0: no
+            # cage and Wayfire need KMS. vt.global_cursor_default=0: no
             # blinking console cursor before the boot screen paints
             # (splash-boot-screen-console.service turns it back on).
             # splashos.bootlogo (kernel patch): the kernel repaints the boot

@@ -132,7 +132,23 @@ packages:
     # Static boot-manager logo + progress bar (initrd + early boot), so the
     # kexec handoff from the Splash Boot Manager shows no jump.
     - package: "splash_boot_screen"
-      version: "0.1.0"
+      version: "0.1.1"
+
+    # ---- real hardware + installer tools --------------------------------
+    # linux-firmware: GPU (amdgpu, i915 DMC/GuC, nouveau), Wi-Fi,
+    # Bluetooth, SOF audio, NIC blobs; installed zstd-compressed (the kernel
+    # has FW_LOADER_COMPRESS_ZSTD). efivar/efibootmgr + dosfstools: the
+    # installer (live ISO) creates the ESP and the firmware boot entry.
+    - package: "linux_firmware"
+      version: "20261019"
+    - package: "popt"
+      version: "1.19"
+    - package: "efivar"
+      version: "39"
+    - package: "efibootmgr"
+      version: "18"
+    - package: "dosfstools"
+      version: "4.2"
 
 build:
     - task: change_enviroment
@@ -256,6 +272,21 @@ build:
           buildmode: 1
         - task: compile
           package: splash_boot_screen
+          buildmode: 1
+        - task: compile
+          package: linux_firmware
+          buildmode: 1
+        - task: compile
+          package: popt
+          buildmode: 1
+        - task: compile
+          package: efivar
+          buildmode: 1
+        - task: compile
+          package: efibootmgr
+          buildmode: 1
+        - task: compile
+          package: dosfstools
           buildmode: 1
 
         # ---- immutable OS + Flatpak policy -------------------------------
