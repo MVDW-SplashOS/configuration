@@ -829,6 +829,13 @@ ghostty:
   url: "https://release.files.ghostty.org/{VERSION}/ghostty-{VERSION}.tar.gz"
   subdir: true
   zig_fetch: "0.15.2"
+# realtime scheduling for PipeWire; Bluetooth's SBC audio codec
+rtkit:
+  url: "https://gitlab.freedesktop.org/pipewire/rtkit/-/archive/v{VERSION}/rtkit-v{VERSION}.tar.gz"
+  subdir: true
+sbc:
+  url: "https://www.kernel.org/pub/linux/bluetooth/sbc-{VERSION}.tar.xz"
+  subdir: true
 pipewire:
   url: "https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/{VERSION}/pipewire-{VERSION}.tar.gz"
   subdir: true
@@ -1079,6 +1086,9 @@ brlaser:
   url: "https://github.com/Owl-Maintain/brlaser/archive/refs/tags/v{VERSION}.tar.gz"
   subdir: true
 
+wireless_regdb:
+  url: "https://www.kernel.org/pub/software/network/wireless-regdb/wireless-regdb-{VERSION}.tar.xz"
+  subdir: true
 linux_firmware:
   url: "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-{VERSION}.tar.xz"
   subdir: true
@@ -1096,6 +1106,32 @@ splash_settings:
   subdir: true
 splash_report:
   url: "https://github.com/MVDW-SplashOS/SplashReport/releases/download/v{VERSION}/splash_report-{VERSION}.tar.xz"
+  subdir: true
+# SplashOS apps, one repository each.
+splash_files:
+  url: "https://github.com/MVDW-SplashOS/SplashFiles/releases/download/v{VERSION}/splash_files-{VERSION}.tar.xz"
+  subdir: true
+splash_text_editor:
+  url: "https://github.com/MVDW-SplashOS/SplashTextEditor/releases/download/v{VERSION}/splash_text_editor-{VERSION}.tar.xz"
+  subdir: true
+splash_calculator:
+  url: "https://github.com/MVDW-SplashOS/SplashCalculator/releases/download/v{VERSION}/splash_calculator-{VERSION}.tar.xz"
+  subdir: true
+splash_calendar:
+  url: "https://github.com/MVDW-SplashOS/SplashCalendar/releases/download/v{VERSION}/splash_calendar-{VERSION}.tar.xz"
+  subdir: true
+splash_clock:
+  url: "https://github.com/MVDW-SplashOS/SplashClock/releases/download/v{VERSION}/splash_clock-{VERSION}.tar.xz"
+  subdir: true
+splash_weather:
+  url: "https://github.com/MVDW-SplashOS/SplashWeather/releases/download/v{VERSION}/splash_weather-{VERSION}.tar.xz"
+  subdir: true
+splash_camera:
+  url: "https://github.com/MVDW-SplashOS/SplashCamera/releases/download/v{VERSION}/splash_camera-{VERSION}.tar.xz"
+  subdir: true
+# Text Editor's editing widget
+gtksourceview5:
+  url: "https://download.gnome.org/sources/gtksourceview/{VERSION_MAJOR}.{VERSION_MINOR}/gtksourceview-{VERSION}.tar.xz"
   subdir: true
 
 # Mesa GPU drivers (desktop): libdrm's Intel backend + intel-clc toolchain.

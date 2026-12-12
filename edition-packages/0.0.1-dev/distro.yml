@@ -60,6 +60,8 @@ build:
            - |
             echo "KEYMAP=us" > /etc/vconsole.conf
             echo "LANG=C.UTF-8" > /etc/locale.conf
+            # systemd 261's udev rules give /dev/rtc* and /dev/ptp* to it
+            getent group clock >/dev/null || groupadd -r clock
             KVER=$(basename $(ls -d /lib/modules/*))
             dracut --force --kver "$KVER" /boot/initramfs-"$KVER".img
 

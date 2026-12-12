@@ -5,8 +5,9 @@
 # Activities overview, dash, app grid, quick settings; libadwaita
 # layer-shell clients) and its login screen (greetd + cage + splash-shell
 # --greeter). No GNOME session, apps or services are built: Settings is
-# splash-settings, the terminal is Ghostty, and everything else (files,
-# software, ...) comes from Flathub. It is a layer of its own so the
+# splash-settings, the terminal is Ghostty, Files, Text Editor, Calculator,
+# Calendar, Clock, Weather and Camera are SplashOS apps of their own, and
+# everything else comes from Flathub. It is a layer of its own so the
 # session never touches the immutable / Flatpak / AppImage policy
 # (desktop-base.yml) or the image configuration (desktop.yml).
 #
@@ -244,6 +245,14 @@ packages:
       version: "0.30"
     - package: "lua"
       version: "5.4.7"
+    # rtkit: realtime priority for the audio threads. bluez + sbc: PipeWire's
+    # Bluetooth audio plugin.
+    - package: "rtkit"
+      version: "0.14"
+    - package: "bluez"
+      version: "5.79"
+    - package: "sbc"
+      version: "2.0"
     - package: "pipewire"
       version: "1.2.7"
     - package: "wireplumber"
@@ -283,10 +292,11 @@ packages:
       version: "1.9"
     - package: "wpa_supplicant"
       version: "2.11"
+    # before bcachefs_tools, which regenerates the initramfs with it
+    - package: "wireless_regdb"
+      version: "2026.09.03"
     - package: "networkmanager"
       version: "1.50.0"
-    - package: "bluez"
-      version: "5.79"
     # ---- storage: udisks2 (mounting in Files/Shell, disk info in Settings) ----
     # popt: built in desktop-base (efibootmgr)
     - package: "keyutils"
@@ -386,6 +396,24 @@ packages:
       version: "0.15.2"
     - package: "ghostty"
       version: "1.3.1"
+    # the SplashOS apps, one repository each. gtksourceview5: the Text
+    # Editor's editing widget.
+    - package: "gtksourceview5"
+      version: "5.14.2"
+    - package: "splash_files"
+      version: "0.1.0"
+    - package: "splash_text_editor"
+      version: "0.1.0"
+    - package: "splash_calculator"
+      version: "0.1.0"
+    - package: "splash_calendar"
+      version: "0.1.0"
+    - package: "splash_clock"
+      version: "0.1.0"
+    - package: "splash_weather"
+      version: "0.1.0"
+    - package: "splash_camera"
+      version: "0.1.0"
     # ---- printing: CUPS with Avahi discovery, Samba client (SMB printers) ----
     - package: "libdaemon"
       version: "0.14"
@@ -739,6 +767,15 @@ build:
           package: lua
           buildmode: 1
         - task: compile
+          package: rtkit
+          buildmode: 1
+        - task: compile
+          package: bluez
+          buildmode: 1
+        - task: compile
+          package: sbc
+          buildmode: 1
+        - task: compile
           package: pipewire
           buildmode: 1
         - task: compile
@@ -797,10 +834,10 @@ build:
           package: wpa_supplicant
           buildmode: 1
         - task: compile
-          package: networkmanager
+          package: wireless_regdb
           buildmode: 1
         - task: compile
-          package: bluez
+          package: networkmanager
           buildmode: 1
         # ---- storage: udisks2 (mounting in Files/Shell, disk info in Settings) ----
         - task: compile
@@ -924,6 +961,31 @@ build:
         - task: compile
           package: ghostty
           buildmode: 1
+        # the SplashOS apps
+        - task: compile
+          package: gtksourceview5
+          buildmode: 1
+        - task: compile
+          package: splash_files
+          buildmode: 1
+        - task: compile
+          package: splash_text_editor
+          buildmode: 1
+        - task: compile
+          package: splash_calculator
+          buildmode: 1
+        - task: compile
+          package: splash_calendar
+          buildmode: 1
+        - task: compile
+          package: splash_clock
+          buildmode: 1
+        - task: compile
+          package: splash_weather
+          buildmode: 1
+        - task: compile
+          package: splash_camera
+          buildmode: 1
         # ---- printing: CUPS with Avahi discovery, Samba client (SMB printers) ----
         - task: compile
           package: libdaemon
@@ -994,6 +1056,11 @@ build:
            - |
             # ---- system services ---------------------------------------------
             systemctl enable NetworkManager.service
+            # NetworkManager owns the network. systemd's preset also enables
+            # networkd, which manages no link here: its wait-online unit held
+            # network-online.target (wallpaper, cups-browsed, splash-report)
+            # back for two minutes and then failed, at every boot.
+            systemctl disable systemd-networkd.service systemd-networkd-wait-online.service
             systemctl enable bluetooth.service
             systemctl enable upower.service
             systemctl enable accounts-daemon.service
@@ -1017,6 +1084,8 @@ build:
             [preferred]
             default=gtk
             EOF
+            # sessions without XDG_CURRENT_DESKTOP (the login screen)
+            ln -sfn splashos-portals.conf /usr/share/xdg-desktop-portal/portals.conf
 
             # ---- per-user services (all users) --------------------------------
             # PipeWire is the only sound server (pipewire-pulse speaks the
