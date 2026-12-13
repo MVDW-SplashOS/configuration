@@ -272,6 +272,8 @@ packages:
       version: "2026.12.12"
     - package: "quickjs"
       version: "2026.06.04"
+    - package: "sevenzip"
+      version: "26.06"
     - package: "yt_dlp_ejs"
       version: "0.9.0"
     # ---- hardware / system services ----
