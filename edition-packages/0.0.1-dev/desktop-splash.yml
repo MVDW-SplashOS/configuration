@@ -832,6 +832,13 @@ build:
         - task: compile
           package: yt_dlp_ejs
           buildmode: 1
+        # Usenet downloads (SplashOS Downloads): par2 repairs, 7zz unpacks
+        - task: compile
+          package: par2cmdline
+          buildmode: 1
+        - task: compile
+          package: sevenzip
+          buildmode: 1
         # ---- hardware / system services ----
         - task: compile
           package: libgudev
@@ -1097,6 +1104,20 @@ build:
           buildmode: 1
         - task: compile
           package: modemmanager
+          buildmode: 1
+        # ---- SplashBrowser: CEF (Chromium) under GTK4. Last: libcef.so links
+        # against nss/nspr and the GTK, X11, ALSA, AT-SPI and CUPS libraries ----
+        - task: compile
+          package: nspr
+          buildmode: 1
+        - task: compile
+          package: nss
+          buildmode: 1
+        - task: compile
+          package: cef
+          buildmode: 1
+        - task: compile
+          package: splash_browser
           buildmode: 1
 
         - task: custom
