@@ -761,8 +761,11 @@ quickjs:
 yt_dlp_ejs:
   url: "https://github.com/yt-dlp/ejs/releases/download/{VERSION}/yt_dlp_ejs-{VERSION}-py3-none-any.whl"
   subdir: false
-# Usenet downloads (SplashOS Downloads): 7zz unpacks. 7-Zip's
+# Usenet downloads (SplashOS Downloads): par2 repairs, 7zz unpacks. 7-Zip's
 # source tarball has no top folder; its version has no dot in the name.
+par2cmdline:
+  url: "https://github.com/Parchive/par2cmdline/releases/download/v{VERSION}/par2cmdline-{VERSION}.tar.bz2"
+  subdir: true
 sevenzip:
   url: "https://github.com/ip7z/7zip/releases/download/{VERSION}/7z{VERSION_MAJOR}{VERSION_MINOR}-src.tar.xz"
   subdir: false
