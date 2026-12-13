@@ -742,6 +742,25 @@ libportal:
 gstreamer:
   url: "https://gstreamer.freedesktop.org/src/gstreamer/gstreamer-{VERSION}.tar.xz"
   subdir: true
+# media: FFmpeg (with NASM for its SIMD code) and yt-dlp, for SplashOS
+# Downloads. yt-dlp's release source tarball has no version in its name.
+nasm:
+  url: "https://www.nasm.us/pub/nasm/releasebuilds/{VERSION}/nasm-{VERSION}.tar.xz"
+  subdir: true
+ffmpeg:
+  url: "https://ffmpeg.org/releases/ffmpeg-{VERSION}.tar.xz"
+  subdir: true
+yt_dlp:
+  url: "https://github.com/yt-dlp/yt-dlp/releases/download/{VERSION}/yt-dlp.tar.gz"
+  subdir: true
+# yt-dlp's YouTube challenge solver: QuickJS runs it. yt_dlp_ejs is upstream's
+# wheel (a zip with the JavaScript already bundled; the source needs npm).
+quickjs:
+  url: "https://bellard.org/quickjs/quickjs-{VERSION_MAJOR}-{VERSION_MINOR}-{VERSION_REVISION}.tar.xz"
+  subdir: true
+yt_dlp_ejs:
+  url: "https://github.com/yt-dlp/ejs/releases/download/{VERSION}/yt_dlp_ejs-{VERSION}-py3-none-any.whl"
+  subdir: false
 gst_plugins_base:
   url: "https://gstreamer.freedesktop.org/src/gst-plugins-base/gst-plugins-base-{VERSION}.tar.xz"
   subdir: true
@@ -1128,6 +1147,9 @@ splash_weather:
   subdir: true
 splash_camera:
   url: "https://github.com/MVDW-SplashOS/SplashCamera/releases/download/v{VERSION}/splash_camera-{VERSION}.tar.xz"
+  subdir: true
+splash_downloads:
+  url: "https://github.com/MVDW-SplashOS/SplashDownloads/releases/download/v{VERSION}/splash_downloads-{VERSION}.tar.xz"
   subdir: true
 # Text Editor's editing widget
 gtksourceview5:

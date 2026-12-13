@@ -13,8 +13,8 @@
 #
 # Chain: molecule -> distro -> desktop-base -> desktop-splash -> desktop
 #
-# Also built: PipeWire audio, NetworkManager, ModemManager, BlueZ, udisks2,
-# printing (CUPS, Avahi, cups-filters, Ghostscript, Gutenprint, HPLIP,
+# Also built: FFmpeg, yt-dlp and QuickJS (video downloads), PipeWire
+# audio, NetworkManager, ModemManager, BlueZ, udisks2, printing (CUPS, Avahi, cups-filters, Ghostscript, Gutenprint, HPLIP,
 # brlaser, Samba client), the btrfs/bcachefs tools for the installer and
 # the Flatpak portals (xdg-desktop-portal + the GTK backend). The task list
 # is in dependency order.
@@ -261,6 +261,19 @@ packages:
       version: "1.24.10"
     - package: "gst_plugins_base"
       version: "1.24.10"
+    # FFmpeg (NASM for its SIMD code) and yt-dlp: video and audio downloads
+    # in SplashOS Downloads (yt-dlp joins YouTube's streams with ffmpeg;
+    # QuickJS runs yt_dlp_ejs, YouTube's challenge solver)
+    - package: "nasm"
+      version: "3.02"
+    - package: "ffmpeg"
+      version: "9.1"
+    - package: "yt_dlp"
+      version: "2026.12.12"
+    - package: "quickjs"
+      version: "2026.06.04"
+    - package: "yt_dlp_ejs"
+      version: "0.9.0"
     # ---- hardware / system services ----
     - package: "libgudev"
       version: "238"
@@ -413,6 +426,8 @@ packages:
     - package: "splash_weather"
       version: "0.1.0"
     - package: "splash_camera"
+      version: "0.1.0"
+    - package: "splash_downloads"
       version: "0.1.0"
     # ---- printing: CUPS with Avahi discovery, Samba client (SMB printers) ----
     - package: "libdaemon"
@@ -787,6 +802,21 @@ build:
         - task: compile
           package: gst_plugins_base
           buildmode: 1
+        - task: compile
+          package: nasm
+          buildmode: 1
+        - task: compile
+          package: ffmpeg
+          buildmode: 1
+        - task: compile
+          package: yt_dlp
+          buildmode: 1
+        - task: compile
+          package: quickjs
+          buildmode: 1
+        - task: compile
+          package: yt_dlp_ejs
+          buildmode: 1
         # ---- hardware / system services ----
         - task: compile
           package: libgudev
@@ -985,6 +1015,9 @@ build:
           buildmode: 1
         - task: compile
           package: splash_camera
+          buildmode: 1
+        - task: compile
+          package: splash_downloads
           buildmode: 1
         # ---- printing: CUPS with Avahi discovery, Samba client (SMB printers) ----
         - task: compile
