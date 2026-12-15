@@ -1162,11 +1162,12 @@ splash_downloads:
 splash_browser:
   url: "https://github.com/MVDW-SplashOS/SplashBrowser/releases/download/v{VERSION}/splash_browser-{VERSION}.tar.xz"
   subdir: true
-# SplashBrowser's engine: Spotify's official minimal CEF build. The name
-# holds the CEF commit and the Chromium version, so the whole address is
-# written out: change it with the version (and SplashBrowser's cef crate).
+# SplashBrowser's engine: a minimal CEF build like Spotify's official one,
+# but with H.264 and AAC (protected video and most streaming sites need
+# them), built for SplashBrowser and published on its releases (tag
+# cef-<version>). Change it with SplashBrowser's cef crate.
 cef:
-  url: "https://cef-builds.spotifycdn.com/cef_binary_158.0.7%2Bg8900448%2Bchromium-158.0.8127.108_linux64_minimal.tar.bz2"
+  url: "https://github.com/MVDW-SplashOS/SplashBrowser/releases/download/cef-{VERSION}/cef_binary_{VERSION}_codecs_linux64_minimal.tar.bz2"
   subdir: true
 # Text Editor's editing widget
 gtksourceview5:
