@@ -443,7 +443,7 @@ packages:
     - package: "cef"
       version: "158.0.7"
     - package: "splash_browser"
-      version: "0.1.0"
+      version: "0.2.0"
     # ---- printing: CUPS with Avahi discovery, Samba client (SMB printers) ----
     - package: "libdaemon"
       version: "0.14"
