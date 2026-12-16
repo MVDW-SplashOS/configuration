@@ -1169,6 +1169,14 @@ splash_browser:
 cef:
   url: "https://github.com/MVDW-SplashOS/SplashBrowser/releases/download/cef-{VERSION}/cef_binary_{VERSION}_codecs_linux64_minimal.tar.bz2"
   subdir: true
+# SplashBrowser's Tor windows: tor (the archive keeps every release, the
+# dist site only the newest) and the libevent it needs
+libevent:
+  url: "https://github.com/libevent/libevent/releases/download/release-{VERSION}-stable/libevent-{VERSION}-stable.tar.gz"
+  subdir: true
+tor:
+  url: "https://archive.torproject.org/tor-package-archive/tor-{VERSION}.tar.gz"
+  subdir: true
 # Text Editor's editing widget
 gtksourceview5:
   url: "https://download.gnome.org/sources/gtksourceview/{VERSION_MAJOR}.{VERSION_MINOR}/gtksourceview-{VERSION}.tar.xz"

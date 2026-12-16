@@ -442,6 +442,11 @@ packages:
       version: "3.107"
     - package: "cef"
       version: "158.0.7"
+    # Tor windows: the browser runs tor itself
+    - package: "libevent"
+      version: "2.1.13"
+    - package: "tor"
+      version: "0.4.9.18"
     - package: "splash_browser"
       version: "0.2.0"
     # ---- printing: CUPS with Avahi discovery, Samba client (SMB printers) ----
@@ -1115,6 +1120,12 @@ build:
           buildmode: 1
         - task: compile
           package: cef
+          buildmode: 1
+        - task: compile
+          package: libevent
+          buildmode: 1
+        - task: compile
+          package: tor
           buildmode: 1
         - task: compile
           package: splash_browser
