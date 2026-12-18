@@ -418,7 +418,7 @@ packages:
     - package: "gtksourceview5"
       version: "5.14.2"
     - package: "splash_files"
-      version: "0.1.0"
+      version: "0.2.0"
     - package: "splash_text_editor"
       version: "0.1.0"
     - package: "splash_calculator"
@@ -1156,13 +1156,15 @@ build:
 
             # ---- portals ------------------------------------------------------
             # xdg-desktop-portal picks backends by XDG_CURRENT_DESKTOP
-            # (splash-session sets SplashOS): the GTK backend serves file
-            # chooser, settings, print, ...; nothing implements the GNOME-only
-            # ones (screenshot/screencast/secret) yet.
+            # (splash-session sets SplashOS): Files (splash_files) is the
+            # file chooser; the GTK backend serves settings, print, ...;
+            # nothing implements the GNOME-only ones
+            # (screenshot/screencast/secret) yet.
             install -dv -m755 /usr/share/xdg-desktop-portal
             cat > /usr/share/xdg-desktop-portal/splashos-portals.conf << "EOF"
             [preferred]
             default=gtk
+            org.freedesktop.impl.portal.FileChooser=splashfiles
             EOF
             # sessions without XDG_CURRENT_DESKTOP (the login screen)
             ln -sfn splashos-portals.conf /usr/share/xdg-desktop-portal/portals.conf
