@@ -1159,17 +1159,17 @@ splash_camera:
 splash_downloads:
   url: "https://github.com/MVDW-SplashOS/SplashDownloads/releases/download/v{VERSION}/splash_downloads-{VERSION}.tar.xz"
   subdir: true
-splash_browser:
-  url: "https://github.com/MVDW-SplashOS/SplashBrowser/releases/download/v{VERSION}/splash_browser-{VERSION}.tar.xz"
+surf_browser:
+  url: "https://github.com/MVDW-SplashOS/SurfBrowser/releases/download/v{VERSION}/surf_browser-{VERSION}.tar.xz"
   subdir: true
-# SplashBrowser's engine: a minimal CEF build like Spotify's official one,
+# Surf's engine: a minimal CEF build like Spotify's official one,
 # but with H.264 and AAC (protected video and most streaming sites need
-# them), built for SplashBrowser and published on its releases (tag
-# cef-<version>). Change it with SplashBrowser's cef crate.
+# them), built for Surf and published on its releases (tag
+# cef-<version>). Change it with Surf's cef crate.
 cef:
-  url: "https://github.com/MVDW-SplashOS/SplashBrowser/releases/download/cef-{VERSION}/cef_binary_{VERSION}_codecs_linux64_minimal.tar.bz2"
+  url: "https://github.com/MVDW-SplashOS/SurfBrowser/releases/download/cef-{VERSION}/cef_binary_{VERSION}_codecs_linux64_minimal.tar.bz2"
   subdir: true
-# SplashBrowser's Tor windows: tor (the archive keeps every release, the
+# Surf's Tor windows: tor (the archive keeps every release, the
 # dist site only the newest) and the libevent it needs
 libevent:
   url: "https://github.com/libevent/libevent/releases/download/release-{VERSION}-stable/libevent-{VERSION}-stable.tar.gz"

@@ -433,9 +433,10 @@ packages:
       version: "0.1.0"
     - package: "splash_downloads"
       version: "0.1.0"
-    # SplashBrowser: CEF (Chromium) under GTK4. cef is the official CEF
-    # build, unpacked to /usr/lib/cef; its libcef.so needs nss and nspr,
-    # which must be there before splash_browser links against it.
+    # Surf (SurfBrowser, formerly SplashBrowser): CEF (Chromium) under GTK4.
+    # cef is SplashOS's CEF build, unpacked to /usr/lib/cef; its libcef.so
+    # needs nss and nspr, which must be there before surf_browser links
+    # against it. surf_browser removes splash_browser's files.
     - package: "nspr"
       version: "4.36"
     - package: "nss"
@@ -447,8 +448,8 @@ packages:
       version: "2.1.13"
     - package: "tor"
       version: "0.4.9.18"
-    - package: "splash_browser"
-      version: "0.2.0"
+    - package: "surf_browser"
+      version: "0.3.0"
     # ---- printing: CUPS with Avahi discovery, Samba client (SMB printers) ----
     - package: "libdaemon"
       version: "0.14"
@@ -1110,7 +1111,7 @@ build:
         - task: compile
           package: modemmanager
           buildmode: 1
-        # ---- SplashBrowser: CEF (Chromium) under GTK4. Last: libcef.so links
+        # ---- Surf: CEF (Chromium) under GTK4. Last: libcef.so links
         # against nss/nspr and the GTK, X11, ALSA, AT-SPI and CUPS libraries ----
         - task: compile
           package: nspr
@@ -1128,7 +1129,7 @@ build:
           package: tor
           buildmode: 1
         - task: compile
-          package: splash_browser
+          package: surf_browser
           buildmode: 1
 
         - task: custom
