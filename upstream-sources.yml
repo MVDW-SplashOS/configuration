@@ -747,6 +747,20 @@ gstreamer:
 nasm:
   url: "https://www.nasm.us/pub/nasm/releasebuilds/{VERSION}/nasm-{VERSION}.tar.xz"
   subdir: true
+# dav1d: AV1, for ffmpeg. libass (subtitles), libplacebo and mpv (libmpv):
+# SplashOS Media Player.
+dav1d:
+  url: "https://downloads.videolan.org/pub/videolan/dav1d/{VERSION}/dav1d-{VERSION}.tar.xz"
+  subdir: true
+libass:
+  url: "https://github.com/libass/libass/releases/download/{VERSION}/libass-{VERSION}.tar.xz"
+  subdir: true
+libplacebo:
+  url: "https://github.com/haasn/libplacebo/archive/refs/tags/v{VERSION}.tar.gz"
+  subdir: true
+mpv:
+  url: "https://github.com/mpv-player/mpv/archive/refs/tags/v{VERSION}.tar.gz"
+  subdir: true
 ffmpeg:
   url: "https://ffmpeg.org/releases/ffmpeg-{VERSION}.tar.xz"
   subdir: true
@@ -1155,6 +1169,9 @@ splash_weather:
   subdir: true
 splash_camera:
   url: "https://github.com/MVDW-SplashOS/SplashCamera/releases/download/v{VERSION}/splash_camera-{VERSION}.tar.xz"
+  subdir: true
+splash_player:
+  url: "https://github.com/MVDW-SplashOS/SplashPlayer/releases/download/v{VERSION}/splash_player-{VERSION}.tar.xz"
   subdir: true
 splash_downloads:
   url: "https://github.com/MVDW-SplashOS/SplashDownloads/releases/download/v{VERSION}/splash_downloads-{VERSION}.tar.xz"
