@@ -6,7 +6,7 @@
 # layer-shell clients) and its login screen (greetd + cage + splash-shell
 # --greeter). No GNOME session, apps or services are built: Settings is
 # splash-settings, the terminal is Ghostty, Files, Text Editor, Calculator,
-# Calendar, Clock, Weather and Camera are SplashOS apps of their own, and
+# Calendar, Clock, Weather, Camera and Media Player are SplashOS apps of their own, and
 # everything else comes from Flathub. It is a layer of its own so the
 # session never touches the immutable / Flatpak / AppImage policy
 # (desktop-base.yml) or the image configuration (desktop.yml).
@@ -274,8 +274,17 @@ packages:
     # QuickJS runs yt_dlp_ejs, YouTube's challenge solver)
     - package: "nasm"
       version: "3.02"
+    - package: "dav1d"
+      version: "1.5.5"
     - package: "ffmpeg"
       version: "9.1"
+    # libmpv, for SplashOS Media Player
+    - package: "libass"
+      version: "0.17.5"
+    - package: "libplacebo"
+      version: "7.387.0"
+    - package: "mpv"
+      version: "0.42.0"
     - package: "yt_dlp"
       version: "2026.12.12"
     - package: "quickjs"
@@ -438,6 +447,8 @@ packages:
     - package: "splash_weather"
       version: "0.1.0"
     - package: "splash_camera"
+      version: "0.1.0"
+    - package: "splash_player"
       version: "0.1.0"
     - package: "splash_downloads"
       version: "0.1.0"
@@ -844,7 +855,19 @@ build:
           package: nasm
           buildmode: 1
         - task: compile
+          package: dav1d
+          buildmode: 1
+        - task: compile
           package: ffmpeg
+          buildmode: 1
+        - task: compile
+          package: libass
+          buildmode: 1
+        - task: compile
+          package: libplacebo
+          buildmode: 1
+        - task: compile
+          package: mpv
           buildmode: 1
         - task: compile
           package: yt_dlp
@@ -1060,6 +1083,9 @@ build:
           buildmode: 1
         - task: compile
           package: splash_camera
+          buildmode: 1
+        - task: compile
+          package: splash_player
           buildmode: 1
         - task: compile
           package: splash_downloads
