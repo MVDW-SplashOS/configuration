@@ -165,8 +165,16 @@ packages:
       version: "19.1.23"
     - package: "libclc"
       version: "19.1.7"
+    # VA-API, video decoding on the GPU: libva, then the drivers (Mesa's for
+    # AMD, nouveau and virtio; Intel's own)
+    - package: "libva"
+      version: "2.24.1"
     - package: "mesa"
       version: "25.0.1"
+    - package: "intel_gmmlib"
+      version: "22.10.2"
+    - package: "intel_media_driver"
+      version: "26.3.5"
     - package: "libepoxy"
       version: "1.5.10"
     # ---- toolkits ----
@@ -442,7 +450,7 @@ packages:
     - package: "nss"
       version: "3.107"
     - package: "cef"
-      version: "158.0.7.18"
+      version: "158.0.7.19"
     # Tor windows: the browser runs tor itself
     - package: "libevent"
       version: "2.1.13"
@@ -688,8 +696,17 @@ build:
           package: libclc
           buildmode: 1
         - task: compile
+          package: libva
+          buildmode: 1
+        - task: compile
           package: mesa
           buildmode: 2
+        - task: compile
+          package: intel_gmmlib
+          buildmode: 1
+        - task: compile
+          package: intel_media_driver
+          buildmode: 1
         - task: compile
           package: libepoxy
           buildmode: 2

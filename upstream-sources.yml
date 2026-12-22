@@ -1203,6 +1203,17 @@ spirv_llvm_translator:
   url: "https://github.com/KhronosGroup/SPIRV-LLVM-Translator/archive/refs/tags/v{VERSION}.tar.gz"
   subdir: true
 
+# Video decoding on the GPU (VA-API)
+libva:
+  url: "https://github.com/intel/libva/releases/download/{VERSION}/libva-{VERSION}.tar.bz2"
+  subdir: true
+intel_gmmlib:
+  url: "https://github.com/intel/gmmlib/archive/refs/tags/intel-gmmlib-{VERSION}.tar.gz"
+  subdir: true
+intel_media_driver:
+  url: "https://github.com/intel/media-driver/archive/refs/tags/intel-media-{VERSION}.tar.gz"
+  subdir: true
+
 # ---- installer file systems (btrfs, bcachefs) --------------------------------
 lzo:
   url: "https://www.oberhumer.com/opensource/lzo/download/lzo-{VERSION}.tar.gz"
