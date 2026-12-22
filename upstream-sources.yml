@@ -748,7 +748,7 @@ nasm:
   url: "https://www.nasm.us/pub/nasm/releasebuilds/{VERSION}/nasm-{VERSION}.tar.xz"
   subdir: true
 # dav1d: AV1, for ffmpeg. libass (subtitles), libplacebo and mpv (libmpv):
-# SplashOS Media Player.
+# SplashOS Media.
 dav1d:
   url: "https://downloads.videolan.org/pub/videolan/dav1d/{VERSION}/dav1d-{VERSION}.tar.xz"
   subdir: true
@@ -1170,8 +1170,8 @@ splash_weather:
 splash_camera:
   url: "https://github.com/MVDW-SplashOS/SplashCamera/releases/download/v{VERSION}/splash_camera-{VERSION}.tar.xz"
   subdir: true
-splash_player:
-  url: "https://github.com/MVDW-SplashOS/SplashPlayer/releases/download/v{VERSION}/splash_player-{VERSION}.tar.xz"
+splash_media:
+  url: "https://github.com/MVDW-SplashOS/SplashMedia/releases/download/v{VERSION}/splash_media-{VERSION}.tar.xz"
   subdir: true
 splash_downloads:
   url: "https://github.com/MVDW-SplashOS/SplashDownloads/releases/download/v{VERSION}/splash_downloads-{VERSION}.tar.xz"
