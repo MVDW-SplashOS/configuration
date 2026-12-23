@@ -1189,6 +1189,10 @@ splash_files:
 splash_text_editor:
   url: "https://github.com/MVDW-SplashOS/SplashTextEditor/releases/download/v{VERSION}/splash_text_editor-{VERSION}.tar.xz"
   subdir: true
+# Its tarball also has libghostty and the Zig packages that needs.
+splash_terminal:
+  url: "https://github.com/MVDW-SplashOS/SplashTerminal/releases/download/v{VERSION}/splash_terminal-{VERSION}.tar.xz"
+  subdir: true
 splash_calculator:
   url: "https://github.com/MVDW-SplashOS/SplashCalculator/releases/download/v{VERSION}/splash_calculator-{VERSION}.tar.xz"
   subdir: true

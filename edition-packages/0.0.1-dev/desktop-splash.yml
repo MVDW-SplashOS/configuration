@@ -5,7 +5,7 @@
 # Activities overview, dash, app grid, quick settings; libadwaita
 # layer-shell clients) and its login screen (greetd + cage + splash-shell
 # --greeter). No GNOME session, apps or services are built: Settings is
-# splash-settings, the terminal is Ghostty, Files, Text Editor, Calculator,
+# splash-settings, the terminals are Ghostty and the SplashOS Terminal, Files, Text Editor, Calculator,
 # Calendar, Clock, Weather, Camera, Media and the Store are SplashOS apps of their
 # own, and everything else comes from the Store (usrpkg.splashos.com: Flathub and
 # our own packages). It is a layer of its own so the
@@ -446,7 +446,7 @@ packages:
     # SourceStream, zig_fetch in upstream-sources.yml)
     - package: "zig"
       version: "0.15.2"
-    # beside it, for the SplashOS Terminal (not in this edition yet)
+    # beside it, for the SplashOS Terminal (splash_terminal)
     - package: "zig_0_17"
       version: "0.17.1"
     - package: "ghostty"
@@ -458,6 +458,8 @@ packages:
     - package: "splash_files"
       version: "0.2.0"
     - package: "splash_text_editor"
+      version: "0.1.0"
+    - package: "splash_terminal"
       version: "0.1.0"
     - package: "splash_calculator"
       version: "0.1.0"
@@ -1116,6 +1118,9 @@ build:
           buildmode: 1
         - task: compile
           package: splash_text_editor
+          buildmode: 1
+        - task: compile
+          package: splash_terminal
           buildmode: 1
         - task: compile
           package: splash_calculator
