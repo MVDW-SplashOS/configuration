@@ -509,6 +509,19 @@ build:
             update-mime-database /usr/share/mime 2>/dev/null || true
 
 
+            # Read by login shells and by greetd before it starts the session:
+            # the commands of installed apps (flatpak-commands.sh) and their
+            # XDG_DATA_DIRS. The rest of profile.d is for shells with a
+            # prompt; it would write to the session's log.
+            cat > /etc/profile << "EOF"
+            export PATH="${PATH:-/usr/bin:/usr/sbin}"
+            case $- in
+                *i*) for file in /etc/profile.d/*.sh; do [ -r "$file" ] && . "$file"; done ;;
+                *) for file in /etc/profile.d/flatpak*.sh; do [ -r "$file" ] && . "$file"; done ;;
+            esac
+            unset file
+            EOF
+
             # Exported Flatpak .desktop files/icons are found through the
             # XDG_DATA_DIRS set by flatpak's profile.d script and systemd
             # environment generators; refresh the system caches now.
