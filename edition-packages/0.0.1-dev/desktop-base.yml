@@ -62,6 +62,8 @@ packages:
       version: "0.25.5"
     - package: "make_ca"
       version: "1.14"
+    - package: "nghttp2"
+      version: "1.64.0"
     - package: "curl"
       version: "8.18.0"
     - package: "appstream"
@@ -194,6 +196,10 @@ build:
           buildmode: 1
         - task: compile
           package: make_ca
+          buildmode: 1
+        # HTTP/2 for curl (flatpak/ostree); libsoup3 in desktop-splash uses it too
+        - task: compile
+          package: nghttp2
           buildmode: 1
         - task: compile
           package: curl

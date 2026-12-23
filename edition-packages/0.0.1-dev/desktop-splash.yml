@@ -225,8 +225,6 @@ packages:
       version: "2.80.1"
     - package: "libpsl"
       version: "0.21.5"
-    - package: "nghttp2"
-      version: "1.64.0"
     - package: "libsoup3"
       version: "3.6.1"
     # ---- PAM; systemd is rebuilt with PAM (buildmode 2) so logins become logind sessions ----
@@ -796,9 +794,6 @@ build:
           buildmode: 1
         - task: compile
           package: libpsl
-          buildmode: 1
-        - task: compile
-          package: nghttp2
           buildmode: 1
         - task: compile
           package: libsoup3
