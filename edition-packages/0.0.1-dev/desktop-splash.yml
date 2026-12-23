@@ -210,6 +210,15 @@ packages:
       version: "2.37"
     - package: "cantarell_fonts"
       version: "0.303.1"
+    # symbols (terminal programs) and emoji
+    - package: "noto_sans_symbols2"
+      version: "2.008"
+    - package: "noto_sans_symbols"
+      version: "2.003"
+    - package: "noto_sans_math"
+      version: "3.000"
+    - package: "noto_emoji"
+      version: "2.051"
     - package: "gsettings_desktop_schemas"
       version: "47.1"
     - package: "adwaita_icon_theme"
@@ -772,6 +781,18 @@ build:
           buildmode: 1
         - task: compile
           package: cantarell_fonts
+          buildmode: 1
+        - task: compile
+          package: noto_sans_symbols2
+          buildmode: 1
+        - task: compile
+          package: noto_sans_symbols
+          buildmode: 1
+        - task: compile
+          package: noto_sans_math
+          buildmode: 1
+        - task: compile
+          package: noto_emoji
           buildmode: 1
         - task: compile
           package: gsettings_desktop_schemas
