@@ -429,6 +429,9 @@ packages:
     # SourceStream, zig_fetch in upstream-sources.yml)
     - package: "zig"
       version: "0.15.2"
+    # beside it, for the SplashOS Terminal (not in this edition yet)
+    - package: "zig_0_17"
+      version: "0.17.1"
     - package: "ghostty"
       version: "1.3.1"
     # the SplashOS apps, one repository each. gtksourceview5: the Text
@@ -1059,6 +1062,9 @@ build:
           buildmode: 1
         - task: compile
           package: zig
+          buildmode: 1
+        - task: compile
+          package: zig_0_17
           buildmode: 1
         - task: compile
           package: ghostty
