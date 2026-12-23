@@ -66,6 +66,8 @@ packages:
       version: "1.64.0"
     - package: "curl"
       version: "8.18.0"
+    - package: "git"
+      version: "2.98.0"
     - package: "appstream"
       version: "1.0.4"
     - package: "json_glib"
@@ -204,6 +206,9 @@ build:
         - task: compile
           package: curl
           buildmode: 2
+        - task: compile
+          package: git
+          buildmode: 1
         - task: compile
           package: appstream
           buildmode: 1
@@ -520,6 +525,14 @@ build:
             EOF
             update-mime-database /usr/share/mime 2>/dev/null || true
 
+
+            # Valid login shells. pkexec refuses to run without this file.
+            cat > /etc/shells << "EOF"
+            /bin/sh
+            /bin/bash
+            /usr/bin/sh
+            /usr/bin/bash
+            EOF
 
             # Read by login shells and by greetd before it starts the session:
             # the commands of installed apps (flatpak-commands.sh) and their

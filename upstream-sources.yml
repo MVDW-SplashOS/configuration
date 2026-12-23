@@ -364,6 +364,9 @@ libxmlb:
 curl:
   url: "https://curl.se/download/curl-{VERSION}.tar.xz"
   subdir: true
+git:
+  url: "https://www.kernel.org/pub/software/scm/git/git-{VERSION}.tar.xz"
+  subdir: true
 appstream:
   url: "https://github.com/ximion/appstream/archive/refs/tags/v{VERSION}.tar.gz"
   subdir: true
