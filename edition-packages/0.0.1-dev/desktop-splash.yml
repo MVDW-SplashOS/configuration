@@ -417,7 +417,10 @@ packages:
     # live ISO installer (inert unless booted with splashos.installer)
     - package: "splash_installer"
       version: "0.2.0"
-    # Settings (+ its update helper) and problem reporting
+    # Settings (+ its update helper, and the registry behind one of its pages)
+    # and problem reporting
+    - package: "splash_registry"
+      version: "0.1.0"
     - package: "splash_settings"
       version: "0.1.0"
     - package: "splash_report"
@@ -1070,6 +1073,9 @@ build:
           buildmode: 1
         - task: compile
           package: splash_installer
+          buildmode: 1
+        - task: compile
+          package: splash_registry
           buildmode: 1
         - task: compile
           package: splash_settings

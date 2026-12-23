@@ -1176,6 +1176,9 @@ dosfstools:
 splash_installer:
   url: "https://github.com/MVDW-SplashOS/SplashInstaller/releases/download/v{VERSION}/splash_installer-{VERSION}.tar.xz"
   subdir: true
+splash_registry:
+  url: "https://github.com/MVDW-SplashOS/registry/releases/download/v{VERSION}/splash_registry-{VERSION}.tar.xz"
+  subdir: true
 splash_settings:
   url: "https://github.com/MVDW-SplashOS/SplashSettings/releases/download/v{VERSION}/splash_settings-{VERSION}.tar.xz"
   subdir: true
