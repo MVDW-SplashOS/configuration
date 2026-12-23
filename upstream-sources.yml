@@ -1173,6 +1173,9 @@ splash_camera:
 splash_media:
   url: "https://github.com/MVDW-SplashOS/SplashMedia/releases/download/v{VERSION}/splash_media-{VERSION}.tar.xz"
   subdir: true
+splash_store:
+  url: "https://github.com/MVDW-SplashOS/SplashStore/releases/download/v{VERSION}/splash_store-{VERSION}.tar.xz"
+  subdir: true
 splash_downloads:
   url: "https://github.com/MVDW-SplashOS/SplashDownloads/releases/download/v{VERSION}/splash_downloads-{VERSION}.tar.xz"
   subdir: true

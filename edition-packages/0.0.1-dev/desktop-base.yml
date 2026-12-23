@@ -16,7 +16,9 @@
 #     apps/runtimes live in /var/lib/flatpak (persistent, see desktop.yml),
 #     per-user ones in ~/.local/share/flatpak. Members of "wheel" install
 #     system-wide apps through flatpak's polkit-authorized system helper.
-#     Flathub is preconfigured (host-side task in desktop.yml).
+#     usrpkg.splashos.com is preconfigured (host-side task in
+#     desktop.yml): Flathub with our own packages on top (repository
+#     UserPackages).
 #   - AppImages are supported, not managed: libfuse2 for the runtime plus
 #     `splash-appimage` to integrate them into the menu.
 #   - Everything here is built into the read-only image root.

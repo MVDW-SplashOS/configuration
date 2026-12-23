@@ -152,19 +152,23 @@ build:
                 --exclude=./.splashos-initialized \
                 -cf - . | tar -C /usr/share/factory/var -xpf -
 
-    # ---- host side: Flathub remote + immutable boot configuration ----------
+    # ---- host side: Flatpak remote + immutable boot configuration ----------
     # Runs after distro.yml's fstab/GRUB task, so it replaces the mutable
     # defaults with the read-only + volatile-overlay configuration.
     - task: custom
       commands:
        - |
-        # Flathub ships as a remote definition in the (immutable) image;
-        # flatpak adds it to the persistent repo on first use. The file
-        # carries Flathub's signing key, so take it from the source.
+        # Our Flatpak repository (Flathub and our own packages, repository
+        # UserPackages) ships as a remote definition in the (immutable)
+        # image; flatpak adds it to the persistent repo on first use. The
+        # file carries both signing keys, so take it from the source.
+        # Flathub itself is not a second remote: every app would be there
+        # twice, and ours would not win.
         mkdir -p "$splash_partition_root/etc/flatpak/remotes.d"
-        if ! curl -fsSL https://dl.flathub.org/repo/flathub.flatpakrepo \
-                -o "$splash_partition_root/etc/flatpak/remotes.d/flathub.flatpakrepo"; then
-            echo "ERROR: could not download the Flathub remote definition" >&2
+        rm -f "$splash_partition_root/etc/flatpak/remotes.d/flathub.flatpakrepo"
+        if ! curl -fsSL https://usrpkg.splashos.com/splashos.flatpakrepo \
+                -o "$splash_partition_root/etc/flatpak/remotes.d/splashos.flatpakrepo"; then
+            echo "ERROR: could not download the Flatpak remote definition" >&2
             exit 1
         fi
 

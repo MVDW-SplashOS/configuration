@@ -6,8 +6,9 @@
 # layer-shell clients) and its login screen (greetd + cage + splash-shell
 # --greeter). No GNOME session, apps or services are built: Settings is
 # splash-settings, the terminal is Ghostty, Files, Text Editor, Calculator,
-# Calendar, Clock, Weather, Camera and Media are SplashOS apps of their own, and
-# everything else comes from Flathub. It is a layer of its own so the
+# Calendar, Clock, Weather, Camera, Media and the Store are SplashOS apps of their
+# own, and everything else comes from the Store (usrpkg.splashos.com: Flathub and
+# our own packages). It is a layer of its own so the
 # session never touches the immutable / Flatpak / AppImage policy
 # (desktop-base.yml) or the image configuration (desktop.yml).
 #
@@ -449,6 +450,9 @@ packages:
     - package: "splash_camera"
       version: "0.1.0"
     - package: "splash_media"
+      version: "0.1.0"
+    # the app store: needs libflatpak (desktop-base)
+    - package: "splash_store"
       version: "0.1.0"
     - package: "splash_downloads"
       version: "0.1.0"
@@ -1086,6 +1090,9 @@ build:
           buildmode: 1
         - task: compile
           package: splash_media
+          buildmode: 1
+        - task: compile
+          package: splash_store
           buildmode: 1
         - task: compile
           package: splash_downloads
