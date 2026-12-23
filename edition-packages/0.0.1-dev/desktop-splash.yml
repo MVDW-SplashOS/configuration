@@ -219,6 +219,11 @@ packages:
       version: "3.000"
     - package: "noto_emoji"
       version: "2.051"
+    # Chinese, Japanese, Korean; the UI font (after gsettings_desktop_schemas)
+    - package: "noto_sans_cjk"
+      version: "2.004"
+    - package: "adwaita_fonts"
+      version: "49.0"
     - package: "gsettings_desktop_schemas"
       version: "47.1"
     - package: "adwaita_icon_theme"
@@ -795,7 +800,13 @@ build:
           package: noto_emoji
           buildmode: 1
         - task: compile
+          package: noto_sans_cjk
+          buildmode: 1
+        - task: compile
           package: gsettings_desktop_schemas
+          buildmode: 1
+        - task: compile
+          package: adwaita_fonts
           buildmode: 1
         - task: compile
           package: adwaita_icon_theme

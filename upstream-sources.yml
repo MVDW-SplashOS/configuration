@@ -823,6 +823,12 @@ gnome_backgrounds:
 cantarell_fonts:
   url: "https://download.gnome.org/sources/cantarell-fonts/{VERSION_MAJOR}.{VERSION_MINOR}/cantarell-fonts-{VERSION}.tar.xz"
   subdir: true
+adwaita_fonts:
+  url: "https://download.gnome.org/sources/adwaita-fonts/{VERSION_MAJOR}/adwaita-fonts-{VERSION}.tar.xz"
+  subdir: true
+noto_sans_cjk:
+  url: "https://github.com/notofonts/noto-cjk/releases/download/Sans{VERSION}/01_NotoSansCJK-OTF-VF.zip"
+  subdir: false
 noto_sans_symbols2:
   url: "https://github.com/notofonts/symbols/releases/download/NotoSansSymbols2-v{VERSION}/NotoSansSymbols2-v{VERSION}.zip"
   subdir: false
