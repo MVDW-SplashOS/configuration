@@ -138,11 +138,14 @@ packages:
 
     # ---- real hardware + installer tools --------------------------------
     # linux-firmware: GPU (amdgpu, i915 DMC/GuC, nouveau), Wi-Fi,
-    # Bluetooth, SOF audio, NIC blobs; installed zstd-compressed (the kernel
+    # Bluetooth, audio, NIC blobs; installed zstd-compressed (the kernel
     # has FW_LOADER_COMPRESS_ZSTD). efivar/efibootmgr + dosfstools: the
     # installer (live ISO) creates the ESP and the firmware boot entry.
     - package: "linux_firmware"
       version: "20261019"
+    # sound processors of Intel laptops; not in linux-firmware
+    - package: "sof_firmware"
+      version: "2026.09.2"
     - package: "popt"
       version: "1.19"
     - package: "efivar"
@@ -277,6 +280,9 @@ build:
           buildmode: 1
         - task: compile
           package: linux_firmware
+          buildmode: 1
+        - task: compile
+          package: sof_firmware
           buildmode: 1
         - task: compile
           package: popt

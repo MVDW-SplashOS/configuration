@@ -905,6 +905,9 @@ libcanberra:
 alsa_lib:
   url: "https://www.alsa-project.org/files/pub/lib/alsa-lib-{VERSION}.tar.bz2"
   subdir: true
+alsa_ucm_conf:
+  url: "https://www.alsa-project.org/files/pub/lib/alsa-ucm-conf-{VERSION}.tar.bz2"
+  subdir: true
 libpulse:
   url: "https://www.freedesktop.org/software/pulseaudio/releases/pulseaudio-{VERSION}.tar.xz"
   subdir: true
@@ -1136,6 +1139,9 @@ wireless_regdb:
   subdir: true
 linux_firmware:
   url: "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-{VERSION}.tar.xz"
+  subdir: true
+sof_firmware:
+  url: "https://github.com/thesofproject/sof-bin/releases/download/v{VERSION}/sof-bin-{VERSION}.tar.gz"
   subdir: true
 
 dosfstools:
