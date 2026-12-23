@@ -461,7 +461,7 @@ packages:
     - package: "nss"
       version: "3.107"
     - package: "cef"
-      version: "158.0.7.19"
+      version: "158.0.7.21"
     # Tor windows: the browser runs tor itself
     - package: "libevent"
       version: "2.1.13"
