@@ -764,6 +764,9 @@ libplacebo:
 mpv:
   url: "https://github.com/mpv-player/mpv/archive/refs/tags/v{VERSION}.tar.gz"
   subdir: true
+libvpx:
+  url: "https://github.com/webmproject/libvpx/archive/refs/tags/v{VERSION}.tar.gz"
+  subdir: true
 ffmpeg:
   url: "https://ffmpeg.org/releases/ffmpeg-{VERSION}.tar.xz"
   subdir: true

@@ -291,6 +291,9 @@ packages:
       version: "3.02"
     - package: "dav1d"
       version: "1.5.5"
+    # writes VP8: screen recordings
+    - package: "libvpx"
+      version: "1.17.0"
     - package: "ffmpeg"
       version: "9.1"
     # libmpv, for SplashOS Media
@@ -895,6 +898,9 @@ build:
           buildmode: 1
         - task: compile
           package: dav1d
+          buildmode: 1
+        - task: compile
+          package: libvpx
           buildmode: 1
         - task: compile
           package: ffmpeg
