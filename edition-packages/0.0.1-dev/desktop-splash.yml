@@ -472,6 +472,8 @@ packages:
       version: "0.1.0"
     - package: "splash_weather"
       version: "0.1.0"
+    - package: "splash_notes"
+      version: "0.1.0"
     - package: "splash_camera"
       version: "0.1.0"
     - package: "splash_media"
@@ -1139,6 +1141,9 @@ build:
           buildmode: 1
         - task: compile
           package: splash_weather
+          buildmode: 1
+        - task: compile
+          package: splash_notes
           buildmode: 1
         - task: compile
           package: splash_camera
