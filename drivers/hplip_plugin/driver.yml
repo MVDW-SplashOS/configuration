@@ -1,0 +1,21 @@
+title: "HP Printer Plug-in"
+maker: "HP"
+about: "Older HP LaserJet printers, such as the 1018, 1020, P1005 and P1102, print only with this part of HP"
+version: "3.26.10-1"
+license:
+  name: "HPLIP Driver Plug-in License Terms"
+  url: "https://developers.hp.com/hp-linux-imaging-and-printing/plugins"
+# models.dat of hplip: plugin=1 with the reason "printing" (their scanners
+# need another part, that SplashOS does not use)
+fits:
+  - bus: "usb"
+    vendor: "03f0"
+    devices: ["0517", "1317", "4117", "2b17", "3d17", "3e17", "4817", "4917", "3f17", "3b17", "002a", "032a", "042a", "052a", "092a", "0b2a", "0e2a", "3a17", "2e17", "4717", "5617", "5717", "5817", "5d17"]
+modules: []
+restart: false
+space: 60000000
+downloads:
+  - name: "plugin.run"
+    url: "https://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/hplip-3.26.10-plugin.run"
+    sha256: "7d5478ab8acfd225ca1ad1a8852dbf4bb95422f1a302523876cbefc69ccaf774"
+    size: 11506038

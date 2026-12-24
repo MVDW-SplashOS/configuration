@@ -336,6 +336,11 @@ packages:
       version: "1.8.4"
     - package: "libgusb"
       version: "0.4.9"
+    # fingerprint readers: the drivers and the service
+    - package: "libfprint"
+      version: "1.94.100"
+    - package: "fprintd"
+      version: "1.94.5"
     - package: "lcms2"
       version: "2.16"
     - package: "colord"
@@ -558,6 +563,15 @@ packages:
       version: "3.26.10"
     - package: "brlaser"
       version: "6.2.8"
+    # ---- scanners: drivers, driverless ones, and those on USB (ipp-usb, written in Go) ----
+    - package: "sane_backends"
+      version: "1.4.0"
+    - package: "sane_airscan"
+      version: "0.99.38"
+    - package: "go"
+      version: "1.27.5"
+    - package: "ipp_usb"
+      version: "0.9.34"
     # ---- mobile broadband (NetworkManager) ----
     - package: "mobile_broadband_provider_info"
       version: "20261111"
@@ -984,6 +998,13 @@ build:
         - task: compile
           package: libgusb
           buildmode: 1
+        # fingerprint readers: the drivers and the service
+        - task: compile
+          package: libfprint
+          buildmode: 1
+        - task: compile
+          package: fprintd
+          buildmode: 1
         - task: compile
           package: lcms2
           buildmode: 1
@@ -1253,6 +1274,19 @@ build:
           buildmode: 1
         - task: compile
           package: brlaser
+          buildmode: 1
+        # ---- scanners: drivers, driverless ones, and those on USB (ipp-usb, written in Go) ----
+        - task: compile
+          package: sane_backends
+          buildmode: 1
+        - task: compile
+          package: sane_airscan
+          buildmode: 1
+        - task: compile
+          package: go
+          buildmode: 1
+        - task: compile
+          package: ipp_usb
           buildmode: 1
         # ---- mobile broadband (NetworkManager) ----
         - task: compile

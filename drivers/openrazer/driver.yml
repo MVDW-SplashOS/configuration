@@ -1,0 +1,32 @@
+title: "Razer Driver"
+maker: "the OpenRazer project"
+about: "Lights, speed and battery of Razer keyboards, mice and headsets. To change them, get RazerGenie or Polychromatic from the Store"
+version: "3.12.5-1"
+license:
+  name: "GNU General Public License, version 2"
+  url: "https://github.com/openrazer/openrazer/blob/master/LICENSES/GPL-2.0-or-later.txt"
+# 99-razer.rules
+fits:
+  - bus: "usb"
+    vendor: "1532"
+    devices_file: "devices.txt"
+modules: ["razerkbd", "razermouse", "razerkraken", "razeraccessory"]
+restart: false
+space: 100000000
+downloads:
+  - name: "openrazer.tar.gz"
+    url: "https://github.com/openrazer/openrazer/archive/refs/tags/v3.12.5.tar.gz"
+    sha256: "d82e2b18d1f9abe5ab5f0565c0ffee5fe0eeecd406134749db921093b23f515b"
+    size: 267714
+  - name: "daemonize.whl"
+    url: "https://files.pythonhosted.org/packages/45/ad/1b20db02287afd40d3130a218ac5ce2f7d2ab581cfda29bada5e1c4bee17/daemonize-2.5.0-py2.py3-none-any.whl"
+    sha256: "9b6b91311a9d934ff3f5f766666635ca280d3de8e7137e4cd7d3f052543b989f"
+    size: 5231
+  - name: "pyudev.whl"
+    url: "https://files.pythonhosted.org/packages/5f/56/0baea14a1c772ce3df2c5d3a57802b31bcdee555f11dc8d18d23a927d14f/pyudev-0.24.5-py3-none-any.whl"
+    sha256: "a9c62d04a83472fb05ad5e014ef85933e5cf2fef193caf8b77bb7a9e8ded4812"
+    size: 60467
+  - name: "dbus_python.tar.gz"
+    url: "https://files.pythonhosted.org/packages/f3/cc/23f24bc7cbfec3a0ab508b7e11bc98837d77a91445d5f666a8545353a147/dbus_python-1.5.1.tar.gz"
+    sha256: "57423cf87d09b7d084f420b55b737fe654c33339b06df77945620d97795c6ac4"
+    size: 205464

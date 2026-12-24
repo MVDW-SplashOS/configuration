@@ -1,0 +1,36 @@
+title: "Xbox Wireless Adapter Driver"
+maker: "the xone project, with firmware of Microsoft"
+about: "Xbox controllers and headsets through the Xbox Wireless Adapter"
+version: "0.6.0-1"
+license:
+  name: "Microsoft Terms of Use"
+  url: "https://www.microsoft.com/en-us/legal/terms-of-use"
+fits:
+  - bus: "usb"
+    vendor: "045e"
+    devices: ["02e6", "02fe", "02f9", "091e"]
+modules: ["xone_dongle", "xone_gip_gamepad", "xone_gip_headset", "xone_gip_chatpad", "xone_gip_madcatz_strat", "xone_gip_madcatz_glam", "xone_gip_pdp_jaguar"]
+restart: false
+space: 100000000
+# the firmware: Windows' driver for the four adapters (install/firmware.sh of xone)
+downloads:
+  - name: "xone.tar.gz"
+    url: "https://github.com/dlundqvist/xone/archive/refs/tags/v0.6.0.tar.gz"
+    sha256: "95d842b4bd054bdb8b79326db7457ecbc1d74f988aa38daee275c61bdf2c308d"
+    size: 97152
+  - name: "02e6.cab"
+    url: "https://catalog.s.download.windowsupdate.com/d/msdownload/update/driver/drvs/2017/03/2ea9591b-f751-442c-80ce-8f4692cdc67b_6b555a3a288153cf04aec6e03cba360afe2fce34.cab"
+    sha256: "d89a72e8dc10b7c4f16d5c887fe7f54c34c22005ac1f360704d5d9462258ef32"
+    size: 216868
+  - name: "02fe.cab"
+    url: "https://catalog.s.download.windowsupdate.com/c/msdownload/update/driver/drvs/2017/07/1cd6a87c-623f-4407-a52d-c31be49e925c_e19f60808bdcbfbd3c3df6be3e71ffc52e43261e.cab"
+    sha256: "65736a84ff4036645b8f8ec602bed91ab6353019c9cb3233decab9feec0f6f04"
+    size: 199891
+  - name: "02f9.cab"
+    url: "https://catalog.s.download.windowsupdate.com/c/msdownload/update/driver/drvs/2017/06/1dbd7cb4-53bc-4857-a5b0-5955c8acaf71_9081931e7d664429a93ffda0db41b7545b7ac257.cab"
+    sha256: "90dd91fb67460d387407fd8109c0e7d0f18f4b659be0f62db858a1849ead2ee0"
+    size: 226982
+  - name: "091e.cab"
+    url: "https://catalog.s.download.windowsupdate.com/d/msdownload/update/driver/drvs/2017/08/aeff215c-3bc4-4d36-a3ea-e14bfa8fa9d2_e58550c4f74a27e51e5cb6868b10ff633fa77164.cab"
+    sha256: "5a8fbad9521e58cc697a8734720ca497673098022d61d91a88be433002ccd8f2"
+    size: 231324

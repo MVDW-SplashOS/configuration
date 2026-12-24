@@ -718,6 +718,28 @@ pcsc_lite:
 ccid:
   url: "https://ccid.apdu.fr/files/ccid-{VERSION}.tar.xz"
   subdir: true
+# fingerprint readers: the drivers, and the service
+libfprint:
+  url: "https://gitlab.freedesktop.org/libfprint/libfprint/-/archive/v{VERSION}/libfprint-v{VERSION}.tar.gz"
+  subdir: true
+fprintd:
+  url: "https://gitlab.freedesktop.org/libfprint/fprintd/-/archive/v{VERSION}/fprintd-v{VERSION}.tar.gz"
+  subdir: true
+# scanners (the address of sane-backends has a new number for every release),
+# and what makes USB devices without a driver look like network ones
+sane_backends:
+  url: "https://gitlab.com/-/project/429008/uploads/843c156420e211859e974f78f64c3ea3/sane-backends-{VERSION}.tar.gz"
+  subdir: true
+sane_airscan:
+  url: "https://github.com/alexpevzner/sane-airscan/archive/refs/tags/{VERSION}.tar.gz"
+  subdir: true
+# Go: the official pre-built toolchain, to build ipp_usb
+go:
+  url: "https://go.dev/dl/go{VERSION}.linux-amd64.tar.gz"
+  subdir: true
+ipp_usb:
+  url: "https://github.com/OpenPrinting/ipp-usb/archive/refs/tags/{VERSION}.tar.gz"
+  subdir: true
 libgusb:
   url: "https://github.com/hughsie/libgusb/releases/download/{VERSION}/libgusb-{VERSION}.tar.xz"
   subdir: true

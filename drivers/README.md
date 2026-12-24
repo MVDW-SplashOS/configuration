@@ -12,6 +12,15 @@ A push to `main` publishes them as `https://syspkg.splashos.com/drivers/`:
 
 The drivers themselves are not here: every computer gets them from their
 makers, as their licenses ask, and checks them against the checksum here.
+A file that is already on a USB stick or in Downloads, with the same size and
+checksum, is used instead of a download: a Wi-Fi card can need its driver first.
+
+SplashSettings also has the list and the recipes, for a computer without a
+connection. Refresh that copy after a change here:
+`python3 make_index.py ../../SplashSettings/data/drivers` (empty it first).
+
+`devices.txt` in a folder is a list of ids for `devices_file`, not part of the
+recipe.
 
 `NAME/driver.yml`:
 
