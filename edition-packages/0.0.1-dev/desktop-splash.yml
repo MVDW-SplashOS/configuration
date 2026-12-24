@@ -28,8 +28,7 @@
 # NOT built yet (follow-up):
 #   - further vendor drivers (splix, foo2zjs, Epson ESC/P-R, ...) and the
 #     HPLIP Python tools (hp-setup, scanning, fax).
-#   - a secret service (no keyring daemon: Flatpak apps get no Secret
-#     portal) and xdg-desktop-portal-wlr (screenshots/screencast).
+#   - xdg-desktop-portal-wlr (screenshots/screencast).
 # ---------------------------------------------------------------------------
 
 parentconfig: desktop-base
@@ -478,6 +477,9 @@ packages:
     - package: "splash_notes"
       version: "0.1.0"
     - package: "splash_translate"
+      version: "0.1.0"
+    # the keyring of the system, and the logins of password managers
+    - package: "splash_passwords"
       version: "0.1.0"
     - package: "splash_camera"
       version: "0.1.0"
@@ -1160,6 +1162,9 @@ build:
           package: splash_translate
           buildmode: 1
         - task: compile
+          package: splash_passwords
+          buildmode: 1
+        - task: compile
           package: splash_camera
           buildmode: 1
         - task: compile
@@ -1285,14 +1290,15 @@ build:
             # ---- portals ------------------------------------------------------
             # xdg-desktop-portal picks backends by XDG_CURRENT_DESKTOP
             # (splash-session sets SplashOS): Files (splash_files) is the
-            # file chooser; the GTK backend serves settings, print, ...;
-            # nothing implements the GNOME-only ones
-            # (screenshot/screencast/secret) yet.
+            # file chooser, Passwords (splash_passwords) keeps the secrets;
+            # the GTK backend serves settings, print, ...; nothing
+            # implements screenshot/screencast yet.
             install -dv -m755 /usr/share/xdg-desktop-portal
             cat > /usr/share/xdg-desktop-portal/splashos-portals.conf << "EOF"
             [preferred]
             default=gtk
             org.freedesktop.impl.portal.FileChooser=splashfiles
+            org.freedesktop.impl.portal.Secret=splashpasswords
             EOF
             # sessions without XDG_CURRENT_DESKTOP (the login screen)
             ln -sfn splashos-portals.conf /usr/share/xdg-desktop-portal/portals.conf

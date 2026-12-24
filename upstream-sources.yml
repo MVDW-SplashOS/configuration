@@ -1212,6 +1212,9 @@ splash_clock:
 splash_weather:
   url: "https://github.com/MVDW-SplashOS/SplashWeather/releases/download/v{VERSION}/splash_weather-{VERSION}.tar.xz"
   subdir: true
+splash_passwords:
+  url: "https://github.com/MVDW-SplashOS/SplashPasswords/releases/download/v{VERSION}/splash_passwords-{VERSION}.tar.xz"
+  subdir: true
 splash_notes:
   url: "https://github.com/MVDW-SplashOS/SplashNotes/releases/download/v{VERSION}/splash_notes-{VERSION}.tar.xz"
   subdir: true
