@@ -709,6 +709,12 @@ lcms2:
 libusb:
   url: "https://github.com/libusb/libusb/releases/download/v{VERSION}/libusb-{VERSION}.tar.bz2"
   subdir: true
+pcsc_lite:
+  url: "https://pcsclite.apdu.fr/files/pcsc-lite-{VERSION}.tar.xz"
+  subdir: true
+ccid:
+  url: "https://ccid.apdu.fr/files/ccid-{VERSION}.tar.xz"
+  subdir: true
 libgusb:
   url: "https://github.com/hughsie/libgusb/releases/download/{VERSION}/libgusb-{VERSION}.tar.xz"
   subdir: true

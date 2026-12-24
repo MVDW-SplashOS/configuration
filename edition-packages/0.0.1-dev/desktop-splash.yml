@@ -325,6 +325,11 @@ packages:
       version: "1.6.0"
     - package: "libusb"
       version: "1.0.30"
+    # smart card readers: the service and its driver
+    - package: "pcsc_lite"
+      version: "2.5.5"
+    - package: "ccid"
+      version: "1.8.4"
     - package: "libgusb"
       version: "0.4.9"
     - package: "lcms2"
@@ -962,6 +967,12 @@ build:
           buildmode: 1
         - task: compile
           package: libusb
+          buildmode: 1
+        - task: compile
+          package: pcsc_lite
+          buildmode: 1
+        - task: compile
+          package: ccid
           buildmode: 1
         - task: compile
           package: libgusb
