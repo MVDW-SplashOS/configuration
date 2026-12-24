@@ -481,6 +481,9 @@ packages:
       version: "0.1.0"
     - package: "splash_camera"
       version: "0.1.0"
+    # reads text in pictures, for SplashMedia and Surf
+    - package: "splash_ocr"
+      version: "0.1.0"
     - package: "splash_media"
       version: "0.1.0"
     # the app store: needs libflatpak (desktop-base)
@@ -1158,6 +1161,9 @@ build:
           buildmode: 1
         - task: compile
           package: splash_camera
+          buildmode: 1
+        - task: compile
+          package: splash_ocr
           buildmode: 1
         - task: compile
           package: splash_media

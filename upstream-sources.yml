@@ -1221,6 +1221,9 @@ splash_translate:
 splash_camera:
   url: "https://github.com/MVDW-SplashOS/SplashCamera/releases/download/v{VERSION}/splash_camera-{VERSION}.tar.xz"
   subdir: true
+splash_ocr:
+  url: "https://github.com/MVDW-SplashOS/SplashOCR/releases/download/v{VERSION}/splash_ocr-{VERSION}.tar.xz"
+  subdir: true
 splash_media:
   url: "https://github.com/MVDW-SplashOS/SplashMedia/releases/download/v{VERSION}/splash_media-{VERSION}.tar.xz"
   subdir: true
