@@ -883,21 +883,11 @@ xdg_desktop_portal_gnome:
 xdg_desktop_portal_gtk:
   url: "https://github.com/flatpak/xdg-desktop-portal-gtk/releases/download/{VERSION}/xdg-desktop-portal-gtk-{VERSION}.tar.xz"
   subdir: true
-# Zig: the official pre-built static toolchain (like rust), to build Ghostty.
-zig:
-  url: "https://ziglang.org/download/{VERSION}/zig-x86_64-linux-{VERSION}.tar.xz"
-  subdir: true
-# The same for the SplashOS Terminal, which needs a newer one.
+# Zig: the official pre-built static toolchain (like rust), to build the
+# emulator in the SplashOS Terminal.
 zig_0_17:
   url: "https://ziglang.org/download/{VERSION}/zig-x86_64-linux-{VERSION}.tar.xz"
   subdir: true
-# Ghostty, the terminal. zig build fetches its dependencies at build time;
-# zig_fetch (the Zig version the release needs) makes the repack vendor
-# them into <source>/zig-cache, so the chroot build is offline.
-ghostty:
-  url: "https://release.files.ghostty.org/{VERSION}/ghostty-{VERSION}.tar.gz"
-  subdir: true
-  zig_fetch: "0.15.2"
 # realtime scheduling for PipeWire; Bluetooth's SBC audio codec
 rtkit:
   url: "https://gitlab.freedesktop.org/pipewire/rtkit/-/archive/v{VERSION}/rtkit-v{VERSION}.tar.gz"

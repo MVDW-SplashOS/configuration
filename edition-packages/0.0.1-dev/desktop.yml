@@ -10,7 +10,7 @@
 #   desktop-base   immutable policy, Flatpak (the only package manager),
 #                  AppImage support
 #   desktop-splash the graphical session (Wayfire + splash-shell, greetd
-#                  login screen, Ghostty, Settings)
+#                  login screen, Terminal, Settings)
 #
 # Partition layout of an installed system:
 #
