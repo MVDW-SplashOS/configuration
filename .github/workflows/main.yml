@@ -11,6 +11,7 @@ name: Deploy configs (syspkg)
 # Required repo secrets (same pair the BuildScripts deploy uses):
 #   SPLASHOS_SFTP_USER          - SFTP login for iloot.it
 #   SPLASHOS_SFTP_PRIVATE_KEY   - OpenSSH private key for that login
+#   SPLASHOS_DRIVERS_KEY        - signs the list of drivers (drivers/README.md)
 #
 # CDN note: syspkg sits behind Cloudflare. SplashBuilder cache-busts every
 # fetch (?seed=), so builds always see origin truth. SourceStream fetches
@@ -95,6 +96,22 @@ jobs:
       # sdist; paramiko ships wheels, so a wheel will always be used.
       run: "pip install --quiet --only-binary=:all: 'paramiko==5.1.0'"
 
+    # drivers/README.md: the recipes and the signed list of the drivers that
+    # Settings installs. Needs the secret SPLASHOS_DRIVERS_KEY; without it the
+    # published list stays what it is.
+    - name: Make the list of drivers
+      env:
+        DRIVERS_KEY: ${{ secrets.SPLASHOS_DRIVERS_KEY }}
+      run: |
+        if [ -z "$DRIVERS_KEY" ]; then
+          echo "::warning::Secret SPLASHOS_DRIVERS_KEY is not set: drivers/ is not published"
+          exit 0
+        fi
+        pip install --quiet --only-binary=:all: 'pyyaml==6.0.3'
+        python drivers/make_index.py out/drivers
+        # recipes before the list that names them
+        (cd out && find drivers -type f ! -name "index.json*" | sort; echo drivers/index.json.sig; echo drivers/index.json) > drivers.list
+
     - name: SFTP upload via paramiko
       env:
         SFTP_USER: ${{ secrets.SPLASHOS_SFTP_USER }}
@@ -109,6 +126,11 @@ jobs:
 
         with open("deploy.list") as f:
             files = [l.strip() for l in f if l.strip()]
+        # (file here, path below /splashos_syspkg)
+        files = [(f, "configs/" + f) for f in files]
+        if os.path.exists("drivers.list"):
+            with open("drivers.list") as f:
+                files += [("out/" + l.strip(), l.strip()) for l in f if l.strip()]
 
         with paramiko.SSHClient() as ssh:
             # pin the host key: the runner's known_hosts is pre-populated by
@@ -123,8 +145,8 @@ jobs:
             print("connected to iloot.it:221")
 
             made = set()
-            for f in files:
-                remote = "/splashos_syspkg/configs/" + f
+            for f, path in files:
+                remote = "/splashos_syspkg/" + path
                 d = posixpath.dirname(remote)
                 cur = ""
                 for part in d.split("/"):
@@ -154,9 +176,12 @@ jobs:
     - name: Verify deployed files on the origin (cache-busted)
       run: |
         failed=""
-        while read -r f; do
+        # <file here> <path on the server>
+        sed 's|.*|& configs/&|' deploy.list > check.list
+        [ -f drivers.list ] && sed 's|.*|out/& &|' drivers.list >> check.list
+        while read -r f path; do
           [ -n "$f" ] || continue
-          url="https://syspkg.splashos.com/configs/$f?seed=$(date +%s%N)"
+          url="https://syspkg.splashos.com/$path?seed=$(date +%s%N)"
           if ! curl -sf "$url" | sha256sum | cut -d' ' -f1 > /tmp/remote.sum; then
             echo "::error::$f not reachable after deploy"
             failed="$failed $f"
@@ -166,7 +191,7 @@ jobs:
             echo "::error::$f differs on the syspkg origin after deploy"
             failed="$failed $f"
           fi
-        done < deploy.list
+        done < check.list
 
         if [ -n "$failed" ]; then
           echo "::error::Failed to deploy configs:$failed"
@@ -175,7 +200,7 @@ jobs:
 
         {
           echo "### Deployed configs"
-          while read -r f; do
+          while read -r _ f; do
             [ -n "$f" ] && echo "- \`$f\`"
-          done < deploy.list
+          done < check.list
         } >> "$GITHUB_STEP_SUMMARY"

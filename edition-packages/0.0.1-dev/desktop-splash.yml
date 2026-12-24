@@ -170,6 +170,10 @@ packages:
     # AMD, nouveau and virtio; Intel's own)
     - package: "libva"
       version: "2.24.1"
+    # libGL/libEGL that find the driver of the card: Mesa, or NVIDIA's own
+    # when it is installed in Settings
+    - package: "libglvnd"
+      version: "1.7.0"
     - package: "mesa"
       version: "26.3.3"
     - package: "intel_gmmlib"
@@ -754,6 +758,9 @@ build:
           buildmode: 1
         - task: compile
           package: libva
+          buildmode: 1
+        - task: compile
+          package: libglvnd
           buildmode: 1
         - task: compile
           package: mesa

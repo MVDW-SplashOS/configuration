@@ -1,0 +1,18 @@
+title: "DisplayLink Driver"
+maker: "Synaptics"
+about: "Monitors on USB docks and adapters with DisplayLink"
+version: "6.4.0-22"
+license:
+  name: "DisplayLink Software License Agreement"
+  url: "https://www.synaptics.com/products/displaylink-graphics/downloads/ubuntu"
+fits:
+  - bus: "usb"
+    vendor: "17e9"
+modules: ["evdi"]
+restart: false
+space: 300000000
+downloads:
+  - name: "displaylink.zip"
+    url: "https://www.synaptics.com/sites/default/files/exe_files/2026-10/DisplayLink%20USB%20Graphics%20Software%20for%20Ubuntu6.4-EXE.zip"
+    sha256: "7e1a81d2194a40b20de704cb3846d66cbfb1e7837e30de23455729ba14f0296d"
+    size: 19787152

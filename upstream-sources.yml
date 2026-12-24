@@ -414,6 +414,9 @@ mako:
 llvm:
   url: "https://github.com/llvm/llvm-project/releases/download/llvmorg-{VERSION}/llvm-project-{VERSION}.src.tar.xz"
   subdir: true
+libglvnd:
+  url: "https://gitlab.freedesktop.org/glvnd/libglvnd/-/archive/v{VERSION}/libglvnd-v{VERSION}.tar.gz"
+  subdir: true
 mesa:
   url: "https://archive.mesa3d.org/mesa-{VERSION}.tar.xz"
   subdir: true

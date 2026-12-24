@@ -1,0 +1,22 @@
+title: "NVIDIA Graphics Driver"
+maker: "NVIDIA"
+about: "Faster graphics, video and CUDA for GeForce GTX 16, RTX and newer cards"
+version: "620.73.04"
+license:
+  name: "NVIDIA Software License"
+  url: "https://www.nvidia.com/en-us/drivers/nvidia-license/linux/"
+# supported-gpus.json of the driver, without those of older drivers
+fits:
+  - bus: "pci"
+    vendor: "10de"
+    class: "03"
+    devices_file: "devices.txt"
+modules: ["nvidia", "nvidia-modeset", "nvidia-drm", "nvidia-uvm"]
+instead: ["nouveau"]
+restart: true
+space: 5000000000
+downloads:
+  - name: "nvidia.run"
+    url: "https://download.nvidia.com/XFree86/Linux-x86_64/620.73.04/NVIDIA-Linux-x86_64-620.73.04.run"
+    sha256: "b5f2e2d5da8435b32539304015b89bf7eb22fe0aec8cd6905b7a6e8a9f9b8f1b"
+    size: 549727763

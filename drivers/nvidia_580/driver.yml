@@ -1,0 +1,22 @@
+title: "NVIDIA Graphics Driver for Older Cards"
+maker: "NVIDIA"
+about: "Faster graphics, video and CUDA for GeForce GTX 750, 900 and 10 cards"
+version: "580.196.11"
+license:
+  name: "NVIDIA Software License"
+  url: "https://www.nvidia.com/en-us/drivers/nvidia-license/linux/"
+# those with the legacy branch 580.xx in supported-gpus.json
+fits:
+  - bus: "pci"
+    vendor: "10de"
+    class: "03"
+    devices_file: "devices.txt"
+modules: ["nvidia", "nvidia-modeset", "nvidia-drm", "nvidia-uvm"]
+instead: ["nouveau"]
+restart: true
+space: 4000000000
+downloads:
+  - name: "nvidia.run"
+    url: "https://download.nvidia.com/XFree86/Linux-x86_64/580.196.11/NVIDIA-Linux-x86_64-580.196.11.run"
+    sha256: "ffc99e852d31cc0d01d246a35374c8ff18035b4adb328ead4cd06ef878dac57e"
+    size: 398362484
