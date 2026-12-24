@@ -68,7 +68,7 @@ findutils:
   url: "https://ftpmirror.gnu.org/findutils/findutils-{VERSION}.tar.xz"
   subdir: true
 flex:
-  url: "https://github.com/westes/flex/releases/download/v2.6.4/flex-{VERSION}.tar.gz"
+  url: "https://github.com/westes/flex/releases/download/v{VERSION}/flex-{VERSION}.tar.gz"
   subdir: true
 flit_core:
   url: "https://pypi.org/packages/source/f/flit-core/flit_core-{VERSION}.tar.gz"
@@ -230,7 +230,7 @@ shadow:
   url: "https://github.com/shadow-maint/shadow/releases/download/{VERSION}/shadow-{VERSION}.tar.xz"
   subdir: true
 sqlite:
-  url: "https://sqlite.org/{VERSION_YEAR}/sqlite-autoconf-{VERSION}.tar.gz"
+  url: "https://sqlite.org/2026/sqlite-autoconf-{VERSION}.tar.gz"
   subdir: "sqlite-autoconf-{VERSION}"
 sysklogd:
   url: "https://github.com/troglobit/sysklogd/releases/download/v{VERSION}/sysklogd-{VERSION}.tar.gz"
@@ -268,6 +268,9 @@ which:
 wheel:
   url: "https://pypi.org/packages/source/w/wheel/wheel-{VERSION}.tar.gz"
   subdir: true
+file_sharedir_install:
+  url: "https://cpan.metacpan.org/authors/id/E/ET/ETHER/File-ShareDir-Install-{VERSION}.tar.gz"
+  subdir: "File-ShareDir-Install-{VERSION}"
 xml_parser:
   url: "https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-Parser-{VERSION}.tar.gz"
   subdir: "XML-Parser-{VERSION}"
@@ -296,10 +299,10 @@ libpng:
   url: "https://downloads.sourceforge.net/libpng/libpng-{VERSION}.tar.xz"
   subdir: true
 glib:
-  url: "https://download.gnome.org/sources/glib/2.84/glib-{VERSION}.tar.xz"
+  url: "https://download.gnome.org/sources/glib/{VERSION_MAJOR}.{VERSION_MINOR}/glib-{VERSION}.tar.xz"
   subdir: true
 libxml2:
-  url: "https://download.gnome.org/sources/libxml2/2.13/libxml2-{VERSION}.tar.xz"
+  url: "https://download.gnome.org/sources/libxml2/{VERSION_MAJOR}.{VERSION_MINOR}/libxml2-{VERSION}.tar.xz"
   subdir: true
 freetype:
   url: "https://download.savannah.gnu.org/releases/freetype/freetype-{VERSION}.tar.xz"
@@ -311,7 +314,7 @@ harfbuzz:
   url: "https://github.com/harfbuzz/harfbuzz/releases/download/{VERSION}/harfbuzz-{VERSION}.tar.xz"
   subdir: true
 fontconfig:
-  url: "https://www.freedesktop.org/software/fontconfig/release/fontconfig-{VERSION}.tar.xz"
+  url: "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/{VERSION}/fontconfig-{VERSION}.tar.xz"
   subdir: true
 pixman:
   url: "https://xorg.freedesktop.org/archive/individual/lib/pixman-{VERSION}.tar.xz"
@@ -320,16 +323,22 @@ cairo:
   url: "https://www.cairographics.org/releases/cairo-{VERSION}.tar.xz"
   subdir: true
 graphene:
-  url: "https://download.gnome.org/sources/graphene/1.10/graphene-{VERSION}.tar.xz"
+  url: "https://download.gnome.org/sources/graphene/{VERSION_MAJOR}.{VERSION_MINOR}/graphene-{VERSION}.tar.xz"
   subdir: true
 gdk_pixbuf:
-  url: "https://download.gnome.org/sources/gdk-pixbuf/2.42/gdk-pixbuf-{VERSION}.tar.xz"
+  url: "https://download.gnome.org/sources/gdk-pixbuf/{VERSION_MAJOR}.{VERSION_MINOR}/gdk-pixbuf-{VERSION}.tar.xz"
   subdir: true
 pango:
-  url: "https://download.gnome.org/sources/pango/1.56/pango-{VERSION}.tar.xz"
+  url: "https://download.gnome.org/sources/pango/{VERSION_MAJOR}.{VERSION_MINOR}/pango-{VERSION}.tar.xz"
   subdir: true
 # The release tarball does not ship its Rust crates; SourceStream vendors
 # them at repack time (cargo vendor) so the chroot build runs offline.
+# the .crate has the lock file. Its version also names the cargo it is made for:
+# change the part after the + together with the version (crates.io/crates/cargo-c)
+cargo_c:
+  url: "https://static.crates.io/crates/cargo-c/cargo-c-{VERSION}+cargo-0.101.0.crate"
+  subdir: true
+  cargo_vendor: true
 librsvg:
   url: "https://download.gnome.org/sources/librsvg/{VERSION_MAJOR}.{VERSION_MINOR}/librsvg-{VERSION}.tar.xz"
   subdir: true
@@ -347,7 +356,7 @@ libxkbcommon:
   url: "https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-{VERSION}.tar.gz"
   subdir: true
 libepoxy:
-  url: "https://download.gnome.org/sources/libepoxy/1.5/libepoxy-{VERSION}.tar.xz"
+  url: "https://download.gnome.org/sources/libepoxy/{VERSION_MAJOR}.{VERSION_MINOR}/libepoxy-{VERSION}.tar.xz"
   subdir: true
 libsass:
   url: "https://github.com/sass/libsass/archive/refs/tags/{VERSION}.tar.gz"
@@ -355,8 +364,8 @@ libsass:
 sassc:
   url: "https://github.com/sass/sassc/archive/refs/tags/{VERSION}.tar.gz"
   subdir: true
-libyaml:
-  url: "https://github.com/yaml/libyaml/archive/refs/tags/{VERSION}.tar.gz"
+libfyaml:
+  url: "https://github.com/pantoniou/libfyaml/releases/download/v{VERSION}/libfyaml-{VERSION}.tar.gz"
   subdir: true
 libxmlb:
   url: "https://github.com/hughsie/libxmlb/archive/refs/tags/{VERSION}.tar.gz"
@@ -383,7 +392,10 @@ xkeyboard_config:
   url: "https://www.x.org/releases/individual/data/xkeyboard-config/xkeyboard-config-{VERSION}.tar.xz"
   subdir: true
 gtk4:
-  url: "https://download.gnome.org/sources/gtk/4.16/gtk-{VERSION}.tar.xz"
+  url: "https://download.gnome.org/sources/gtk/{VERSION_MAJOR}.{VERSION_MINOR}/gtk-{VERSION}.tar.xz"
+  subdir: true
+ministream:
+  url: "https://download.gnome.org/sources/ministream/{VERSION_MAJOR}.{VERSION_MINOR}/ministream-{VERSION}.tar.xz"
   subdir: true
 libadwaita:
   url: "https://download.gnome.org/sources/libadwaita/{VERSION_MAJOR}.{VERSION_MINOR}/libadwaita-{VERSION}.tar.xz"
@@ -580,7 +592,7 @@ polkit:
   url: "https://github.com/polkit-org/polkit/archive/{VERSION}/polkit-{VERSION}.tar.gz"
   subdir: true
 json_glib:
-  url: "https://download.gnome.org/sources/json-glib/1.10/json-glib-{VERSION}.tar.xz"
+  url: "https://download.gnome.org/sources/json-glib/{VERSION_MAJOR}.{VERSION_MINOR}/json-glib-{VERSION}.tar.xz"
   subdir: true
 # Release tarballs (libostree-<ver>.tar.xz) include the libglnx/composefs
 # submodules; the GitHub source archive does not.
@@ -598,7 +610,7 @@ cmake:
   url: "https://cmake.org/files/v{VERSION_MAJOR}.{VERSION_MINOR}/cmake-{VERSION}.tar.gz"
   subdir: true
 icu:
-  url: "https://github.com/unicode-org/icu/releases/download/release-{VERSION_MAJOR}-{VERSION_MINOR}/icu4c-{VERSION_SEPARATE_UNDERSCORE}-src.tgz"
+  url: "https://github.com/unicode-org/icu/releases/download/release-{VERSION}/icu4c-{VERSION}-sources.tgz"
   subdir: true
 gobject_introspection:
   url: "https://download.gnome.org/sources/gobject-introspection/{VERSION_MAJOR}.{VERSION_MINOR}/gobject-introspection-{VERSION}.tar.xz"
@@ -647,7 +659,7 @@ at_spi2_core:
   subdir: true
 # GTK 3.24.43 still lives in the old gtk+ directory.
 gtk3:
-  url: "https://download.gnome.org/sources/gtk+/{VERSION_MAJOR}.{VERSION_MINOR}/gtk+-{VERSION}.tar.xz"
+  url: "https://download.gnome.org/sources/gtk/{VERSION_MAJOR}.{VERSION_MINOR}/gtk-{VERSION}.tar.xz"
   subdir: true
 iso_codes:
   url: "https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/v{VERSION}/iso-codes-v{VERSION}.tar.gz"
@@ -812,7 +824,7 @@ python_attrs:
   url: "https://files.pythonhosted.org/packages/source/a/attrs/attrs-{VERSION}.tar.gz"
   subdir: true
 pygobject:
-  url: "https://download.gnome.org/sources/pygobject/{VERSION_MAJOR}.{VERSION_MINOR}/pygobject-{VERSION}.tar.xz"
+  url: "https://download.gnome.org/sources/pygobject/{VERSION_MAJOR}.{VERSION_MINOR}/pygobject-{VERSION}.tar.gz"
   subdir: true
 gsettings_desktop_schemas:
   url: "https://download.gnome.org/sources/gsettings-desktop-schemas/{VERSION_MAJOR}/gsettings-desktop-schemas-{VERSION}.tar.xz"
@@ -902,7 +914,7 @@ wireplumber:
   url: "https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/{VERSION}/wireplumber-{VERSION}.tar.gz"
   subdir: true
 dconf:
-  url: "https://download.gnome.org/sources/dconf/{VERSION_MAJOR}.{VERSION_MINOR}/dconf-{VERSION}.tar.xz"
+  url: "https://download.gnome.org/sources/dconf/{VERSION_MAJOR}/dconf-{VERSION}.tar.xz"
   subdir: true
 libgudev:
   url: "https://download.gnome.org/sources/libgudev/{VERSION}/libgudev-{VERSION}.tar.xz"
@@ -932,7 +944,7 @@ vte:
   url: "https://download.gnome.org/sources/vte/{VERSION_MAJOR}.{VERSION_MINOR}/vte-{VERSION}.tar.xz"
   subdir: true
 accountsservice:
-  url: "https://www.freedesktop.org/software/accountsservice/accountsservice-{VERSION}.tar.xz"
+  url: "https://gitlab.freedesktop.org/accountsservice/accountsservice/-/archive/{VERSION}/accountsservice-{VERSION}.tar.gz"
   subdir: true
 upower:
   url: "https://gitlab.freedesktop.org/upower/upower/-/archive/v{VERSION}/upower-v{VERSION}.tar.gz"
@@ -1111,6 +1123,9 @@ openjpeg:
   subdir: true
 qpdf:
   url: "https://github.com/qpdf/qpdf/releases/download/v{VERSION}/qpdf-{VERSION}.tar.gz"
+  subdir: true
+pdfio:
+  url: "https://github.com/michaelrsweet/pdfio/releases/download/v{VERSION}/pdfio-{VERSION}.tar.gz"
   subdir: true
 poppler:
   url: "https://poppler.freedesktop.org/poppler-{VERSION}.tar.xz"
@@ -1309,6 +1324,9 @@ bindgen_cli:
   url: "https://static.crates.io/crates/bindgen-cli/bindgen-cli-{VERSION}.crate"
   subdir: true
   cargo_vendor: true
+jq:
+  url: "https://github.com/jqlang/jq/releases/download/jq-{VERSION}/jq-{VERSION}.tar.gz"
+  subdir: true
 # bcachefs is out of mainline since Linux 6.18: the tools tarball carries
 # the kernel module source too (dkms/, fs/). Crates vendored at repack time.
 bcachefs_tools:

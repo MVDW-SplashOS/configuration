@@ -36,22 +36,22 @@ parentconfig: desktop-base
 packages:
     # ---- toolchain / data needed by the rest of the layer ----
     - package: "cmake"
-      version: "4.4.5"
+      version: "4.5.2"
     - package: "icu"
-      version: "76.1"
+      version: "79.1"
     - package: "rust"
-      version: "1.100.0"
+      version: "1.100.1"
     - package: "python_attrs"
-      version: "24.2.0"
+      version: "26.1.0"
     - package: "libxslt"
-      version: "1.1.42"
+      version: "1.1.45"
     - package: "perl_parse_yapp"
       version: "1.21"
     # ---- X11 client stack (Xwayland, Mutter, GTK3/GTK4 X11 backends, Mesa GLX) ----
     - package: "util_macros"
       version: "1.20.2"
     - package: "xorgproto"
-      version: "2024.1"
+      version: "2026.1"
     - package: "libxau"
       version: "1.0.12"
     - package: "libxdmcp"
@@ -61,43 +61,43 @@ packages:
     - package: "libxcb"
       version: "1.17.0"
     - package: "xtrans"
-      version: "1.5.2"
+      version: "1.6.0"
     - package: "libx11"
-      version: "1.8.10"
+      version: "1.8.14"
     - package: "libxext"
-      version: "1.3.6"
+      version: "1.3.7"
     - package: "libxfixes"
-      version: "6.0.1"
+      version: "6.0.2"
     - package: "libxrender"
-      version: "0.9.11"
+      version: "0.9.13"
     - package: "libxi"
-      version: "1.8.2"
+      version: "1.8.4"
     - package: "libxtst"
-      version: "1.2.4"
+      version: "1.2.6"
     - package: "libxcursor"
       version: "1.2.3"
     - package: "libxrandr"
-      version: "1.5.4"
+      version: "1.5.5"
     - package: "libxinerama"
-      version: "1.1.5"
-    - package: "libxcomposite"
-      version: "0.4.6"
-    - package: "libxdamage"
       version: "1.1.6"
+    - package: "libxcomposite"
+      version: "0.4.7"
+    - package: "libxdamage"
+      version: "1.1.7"
     - package: "libice"
-      version: "1.1.1"
+      version: "1.1.2"
     - package: "libsm"
-      version: "1.2.4"
+      version: "1.2.6"
     - package: "libxkbfile"
-      version: "1.1.3"
+      version: "1.2.0"
     - package: "libxshmfence"
       version: "1.3.3"
     - package: "libxxf86vm"
-      version: "1.1.6"
+      version: "1.1.7"
     - package: "libfontenc"
-      version: "1.1.8"
+      version: "1.1.10"
     - package: "libxfont2"
-      version: "2.0.7"
+      version: "2.0.10"
     - package: "libxcvt"
       version: "0.1.3"
     - package: "xcb_util"
@@ -106,104 +106,108 @@ packages:
       version: "0.12"
     # ---- graphics / text stack; buildmode 2 = rebuilt with introspection and/or X11 ----
     - package: "freetype"
-      version: "2.13.3"
-    - package: "fribidi"
-      version: "1.0.16"
-    - package: "harfbuzz"
-      version: "10.4.0"
-    - package: "fontconfig"
       version: "2.15.0"
+    - package: "fribidi"
+      version: "1.0.18"
+    - package: "harfbuzz"
+      version: "15.2.0"
+    - package: "fontconfig"
+      version: "2.18.4"
     - package: "pixman"
-      version: "0.44.2"
+      version: "0.46.4"
     - package: "cairo"
-      version: "1.18.4"
+      version: "1.18.6"
     - package: "gobject_introspection"
-      version: "1.84.0"
+      version: "1.86.0"
     - package: "graphene"
       version: "1.10.8"
     - package: "pango"
-      version: "1.56.3"
-    # librsvg: the gdk-pixbuf SVG loader (symbolic icons) + Rsvg typelib
+      version: "1.58.3"
+    # librsvg: the gdk-pixbuf SVG loader (GTK 3's symbolic icons) + Rsvg
+    # typelib; built with cargo-c
+    - package: "cargo_c"
+      version: "0.10.28"
     - package: "librsvg"
-      version: "2.58.5"
+      version: "2.63.5"
     # libdrm buildmode 2: intel/amdgpu/radeon/nouveau backends (GPU drivers);
     # its Intel backend needs libpciaccess
     - package: "libpciaccess"
-      version: "0.18.1"
+      version: "0.19.1"
     - package: "libdrm"
-      version: "2.4.125"
+      version: "2.4.134"
     - package: "wayland"
-      version: "1.23.1"
+      version: "1.26.0"
     - package: "wayland_protocols"
-      version: "1.41"
+      version: "1.50"
     - package: "xkeyboard_config"
-      version: "2.44"
+      version: "2.48"
     - package: "libxkbcommon"
-      version: "1.8.1"
+      version: "1.13.3"
     - package: "xkbcomp"
-      version: "1.4.7"
+      version: "1.5.0"
     - package: "jpeg"
-      version: "9f"
+      version: "10"
     - package: "tiff"
-      version: "4.4.0"
+      version: "4.7.2"
     - package: "mako"
-      version: "1.3.9"
+      version: "1.4.3"
     - package: "pyyaml"
-      version: "6.0.2"
+      version: "6.0.5"
     # LLVM before mesa: llvmpipe (fast CPU rendering when there is no GPU
-    # acceleration) and radeonsi need it. clang + SPIR-V tools + libclc:
-    # Mesa's intel-clc (internal shaders of the Intel drivers iris/crocus).
+    # acceleration) and radeonsi need it. clang + SPIR-V tools:
+    # Mesa's mesa-clc (internal shaders of the Intel drivers iris/crocus).
     - package: "llvm"
-      version: "19.1.7"
+      version: "23.1.8"
     - package: "clang"
-      version: "19.1.7"
+      version: "23.1.8"
     - package: "spirv_headers"
-      version: "1.4.363.0"
+      version: "1.4.370.0"
     - package: "spirv_tools"
-      version: "1.4.363.0"
+      version: "1.4.370.0"
     - package: "spirv_llvm_translator"
-      version: "19.1.23"
-    - package: "libclc"
-      version: "19.1.7"
+      version: "23.1.4"
     # VA-API, video decoding on the GPU: libva, then the drivers (Mesa's for
     # AMD, nouveau and virtio; Intel's own)
     - package: "libva"
       version: "2.24.1"
     - package: "mesa"
-      version: "25.0.1"
+      version: "26.3.3"
     - package: "intel_gmmlib"
-      version: "22.10.2"
+      version: "22.11.0"
     - package: "intel_media_driver"
-      version: "26.3.5"
+      version: "26.4.4"
     - package: "libepoxy"
       version: "1.5.10"
     # ---- toolkits ----
     - package: "libsass"
-      version: "3.6.5"
+      version: "3.6.6"
     - package: "sassc"
       version: "3.6.2"
     - package: "iso_codes"
-      version: "4.17.0"
+      version: "4.20.1"
     - package: "at_spi2_core"
-      version: "2.54.0"
+      version: "2.62.2"
     - package: "gtk3"
-      version: "3.24.43"
+      version: "3.24.52"
     - package: "gtk4"
-      version: "4.16.12"
-    # SplashAdwaita: libadwaita 1.6.2 with the SplashOS components (drop-in)
+      version: "4.24.2"
+    # reads the release notes for libadwaita's About window
+    - package: "ministream"
+      version: "0.99.1"
+    # SplashAdwaita: libadwaita 1.10.0 with the SplashOS components (drop-in)
     - package: "splash_adwaita"
-      version: "1.6.2"
+      version: "1.10.0"
     # ---- input / display data ----
     - package: "libevdev"
-      version: "1.13.4"
+      version: "1.14.0"
     - package: "mtdev"
       version: "1.1.7"
     - package: "libinput"
-      version: "1.27.1"
+      version: "1.33.1"
     - package: "hwdata"
-      version: "0.390"
+      version: "0.414"
     - package: "libdisplay-info"
-      version: "0.2.0"
+      version: "0.4.0"
     # ---- fonts, icons, schemas ----
     - package: "dejavu_fonts"
       version: "2.37"
@@ -222,33 +226,33 @@ packages:
     - package: "noto_sans_cjk"
       version: "2.004"
     - package: "adwaita_fonts"
-      version: "49.0"
+      version: "51.0"
     - package: "gsettings_desktop_schemas"
-      version: "47.1"
+      version: "51.0"
     - package: "adwaita_icon_theme"
-      version: "47.0"
+      version: "51.0"
     - package: "dconf"
-      version: "0.40.0"
+      version: "51.0"
     # ---- TLS + HTTP (trust store: p11-kit/make-ca from desktop-base) ----
     - package: "nettle"
-      version: "3.10.1"
+      version: "4.0"
     - package: "gnutls"
-      version: "3.8.8"
+      version: "3.8.14"
     - package: "glib_networking"
-      version: "2.80.1"
+      version: "2.90.1"
     - package: "libpsl"
-      version: "0.21.5"
+      version: "0.23.3"
     - package: "libsoup3"
-      version: "3.6.1"
+      version: "3.8.2"
     # ---- PAM; systemd is rebuilt with PAM (buildmode 2) so logins become logind sessions ----
     - package: "linux_pam"
-      version: "1.7.0"
+      version: "1.7.4"
     - package: "systemd"
-      version: "261.2"
+      version: "262.3"
     - package: "cracklib"
-      version: "2.10.3"
+      version: "2.10.4"
     - package: "libpwquality"
-      version: "1.4.5"
+      version: "1.5.0"
     # ---- secrets / keyring ----
     # ---- audio / media ----
     - package: "alsa_lib"
@@ -256,7 +260,7 @@ packages:
     - package: "alsa_ucm_conf"
       version: "1.2.16.1"
     - package: "libogg"
-      version: "1.3.5"
+      version: "1.3.6"
     - package: "libvorbis"
       version: "1.3.7"
     - package: "libsndfile"
@@ -266,23 +270,23 @@ packages:
     - package: "libcanberra"
       version: "0.30"
     - package: "lua"
-      version: "5.4.7"
+      version: "5.5.1"
     # rtkit: realtime priority for the audio threads. bluez + sbc: PipeWire's
     # Bluetooth audio plugin.
     - package: "rtkit"
       version: "0.14"
     - package: "bluez"
-      version: "5.79"
+      version: "5.88"
     - package: "sbc"
-      version: "2.0"
+      version: "2.2"
     - package: "pipewire"
-      version: "1.2.7"
+      version: "1.6.12"
     - package: "wireplumber"
-      version: "0.5.7"
+      version: "0.5.21"
     - package: "gstreamer"
-      version: "1.24.10"
+      version: "1.28.10"
     - package: "gst_plugins_base"
-      version: "1.24.10"
+      version: "1.28.10"
     # FFmpeg (NASM for its SIMD code) and yt-dlp: video and audio downloads
     # in SplashOS Downloads (yt-dlp joins YouTube's streams with ffmpeg;
     # QuickJS runs yt_dlp_ejs, YouTube's challenge solver)
@@ -316,33 +320,33 @@ packages:
     - package: "libgudev"
       version: "238"
     - package: "libwacom"
-      version: "2.14.0"
+      version: "2.20.1"
     - package: "libei"
-      version: "1.3.0"
+      version: "1.6.0"
     - package: "libusb"
-      version: "1.0.27"
+      version: "1.0.30"
     - package: "libgusb"
       version: "0.4.9"
     - package: "lcms2"
       version: "2.16"
     - package: "colord"
-      version: "1.4.7"
+      version: "1.4.8"
     - package: "upower"
-      version: "1.90.6"
+      version: "1.91.6"
     - package: "accountsservice"
-      version: "23.13.9"
+      version: "26.27.3"
     - package: "libnotify"
-      version: "0.8.3"
+      version: "0.8.9"
     - package: "pygobject"
-      version: "3.50.0"
+      version: "3.58.2"
     - package: "geoclue"
-      version: "2.7.2"
+      version: "2.8.2"
     - package: "libnl"
-      version: "3.11.0"
+      version: "3.12.0"
     - package: "libndp"
       version: "1.9"
     - package: "wpa_supplicant"
-      version: "2.11"
+      version: "2.12.2"
     # before bcachefs_tools, which regenerates the initramfs with it
     - package: "wireless_regdb"
       version: "2026.09.03"
@@ -353,42 +357,42 @@ packages:
     - package: "keyutils"
       version: "1.6.3"
     - package: "json_c"
-      version: "0.18"
+      version: "0.19"
     - package: "lvm2"
-      version: "2.03.29"
+      version: "2.03.44"
     - package: "cryptsetup"
-      version: "2.7.5"
+      version: "2.8.9"
     - package: "libnvme"
-      version: "1.11.1"
+      version: "1.17"
     - package: "libbytesize"
-      version: "2.11"
+      version: "2.12"
     - package: "libatasmart"
       version: "0.19"
     - package: "libblockdev"
-      version: "3.2.1"
+      version: "3.6.0"
     - package: "udisks"
-      version: "2.10.1"
+      version: "2.12.1"
     # ---- input methods, portal client library ----
     - package: "ibus"
-      version: "1.5.31"
+      version: "1.5.35"
     - package: "libportal"
-      version: "0.8.1"
+      version: "0.11.0"
     # ---- session services ----
     - package: "xwayland"
-      version: "24.1.4"
+      version: "26.1.0"
     # ---- login screen: greetd + cage + splash-shell --greeter -----------
     # cage (wlroots kiosk compositor) shows the libadwaita login screen
     # (splash-shell --greeter; the binary comes with splash_shell below);
     # greetd handles PAM, logind and the VT, then starts splash-session.
     # libseat (seatd package) talks to logind; no seatd daemon runs.
     - package: "seatd"
-      version: "0.9.1"
+      version: "0.9.3"
     - package: "libliftoff"
       version: "0.5.0"
     - package: "wlroots"
-      version: "0.18.2"
+      version: "0.20.3"
     - package: "cage"
-      version: "0.2.0"
+      version: "0.3.1"
     - package: "greetd"
       version: "0.10.3"
     # file systems the installer offers for SplashOS (root, logs, data):
@@ -402,15 +406,17 @@ packages:
     - package: "libaio"
       version: "0.3.113"
     - package: "libsodium"
-      version: "1.0.22"
+      version: "1.0.23"
     - package: "userspace_rcu"
       version: "0.15.7"
     - package: "libunwind"
       version: "1.8.3"
     - package: "valgrind"
-      version: "3.28.0"
+      version: "3.28.1"
     - package: "bindgen_cli"
       version: "0.73.2"
+    - package: "jq"
+      version: "1.8.2"
     - package: "bcachefs_tools"
       version: "1.39.7"
     # live ISO installer (inert unless booted with splashos.installer)
@@ -434,14 +440,14 @@ packages:
     - package: "glm"
       version: "1.0.3"
     - package: "wayfire"
-      version: "0.10.1"
+      version: "0.11.0"
     - package: "gtk4_layer_shell"
       version: "1.3.0"
     - package: "splash_shell"
       version: "0.1.0"
     # ---- portals (Flatpak integration) and apps ----
     - package: "xdg_desktop_portal"
-      version: "1.20.0"
+      version: "1.22.2"
     - package: "xdg_desktop_portal_gtk"
       version: "1.15.3"
     # Zig, for the emulator in the SplashOS Terminal (libghostty)
@@ -450,7 +456,7 @@ packages:
     # the SplashOS apps, one repository each. gtksourceview5: the Text
     # Editor's editing widget.
     - package: "gtksourceview5"
-      version: "5.14.2"
+      version: "5.22.1"
     # servers and cloud storage in Files (85 MB, 31 MB compressed)
     - package: "rclone"
       version: "1.76.1"
@@ -492,9 +498,9 @@ packages:
     # needs nss and nspr, which must be there before surf_browser links
     # against it. surf_browser removes splash_browser's files.
     - package: "nspr"
-      version: "4.36"
+      version: "4.41"
     - package: "nss"
-      version: "3.107"
+      version: "3.135"
     - package: "cef"
       version: "158.0.7.21"
     # Tor windows: the browser runs tor itself
@@ -510,44 +516,44 @@ packages:
     - package: "avahi"
       version: "0.8"
     - package: "cups"
-      version: "2.4.11"
+      version: "2.4.21"
     - package: "libtirpc"
-      version: "1.3.6"
+      version: "1.3.8"
     - package: "rpcsvc_proto"
       version: "1.4.4"
     - package: "samba"
-      version: "4.21.4"
-    # ---- print filters: Ghostscript/Poppler/qpdf + OpenPrinting libcupsfilters, libppd, cups-filters, cups-browsed ----
+      version: "4.25.4"
+    # ---- print filters: Ghostscript/Poppler/PDFio + OpenPrinting libcupsfilters, libppd, cups-filters, cups-browsed ----
     - package: "openjpeg"
-      version: "2.5.3"
-    - package: "qpdf"
-      version: "11.9.1"
+      version: "2.5.4"
+    - package: "pdfio"
+      version: "1.6.7"
     - package: "poppler"
-      version: "24.12.0"
+      version: "26.12.0"
     - package: "poppler_data"
       version: "0.4.12"
     - package: "ghostscript"
-      version: "10.04.0"
+      version: "10.08.1"
     - package: "libcupsfilters"
-      version: "2.1.0"
+      version: "2.2.1"
     - package: "libppd"
-      version: "2.1.0"
+      version: "2.1.1"
     - package: "cups_filters"
       version: "2.0.1"
     - package: "cups_browsed"
-      version: "2.1.0"
+      version: "2.1.1"
     # ---- vendor printer drivers: Gutenprint (inkjet/photo), HPLIP hpcups (HP), brlaser (Brother laser) ----
     - package: "gutenprint"
-      version: "5.3.4"
+      version: "5.3.5"
     - package: "hplip"
-      version: "3.24.4"
+      version: "3.26.10"
     - package: "brlaser"
       version: "6.2.8"
     # ---- mobile broadband (NetworkManager) ----
     - package: "mobile_broadband_provider_info"
-      version: "20240407"
+      version: "20261111"
     - package: "modemmanager"
-      version: "1.22.0"
+      version: "1.24.2"
 
 build:
     - task: change_enviroment
@@ -688,6 +694,9 @@ build:
           package: pango
           buildmode: 2
         - task: compile
+          package: cargo_c
+          buildmode: 1
+        - task: compile
           package: librsvg
           buildmode: 1
         - task: compile
@@ -739,9 +748,6 @@ build:
           package: spirv_llvm_translator
           buildmode: 1
         - task: compile
-          package: libclc
-          buildmode: 1
-        - task: compile
           package: libva
           buildmode: 1
         - task: compile
@@ -775,6 +781,9 @@ build:
         - task: compile
           package: gtk4
           buildmode: 2
+        - task: compile
+          package: ministream
+          buildmode: 1
         - task: compile
           package: splash_adwaita
           buildmode: 1
@@ -1075,6 +1084,9 @@ build:
           package: bindgen_cli
           buildmode: 1
         - task: compile
+          package: jq
+          buildmode: 1
+        - task: compile
           package: bcachefs_tools
           buildmode: 1
         - task: compile
@@ -1186,12 +1198,12 @@ build:
         - task: compile
           package: samba
           buildmode: 1
-        # ---- print filters: Ghostscript/Poppler/qpdf + OpenPrinting libcupsfilters, libppd, cups-filters, cups-browsed ----
+        # ---- print filters: Ghostscript/Poppler/PDFio + OpenPrinting libcupsfilters, libppd, cups-filters, cups-browsed ----
         - task: compile
           package: openjpeg
           buildmode: 1
         - task: compile
-          package: qpdf
+          package: pdfio
           buildmode: 1
         - task: compile
           package: poppler

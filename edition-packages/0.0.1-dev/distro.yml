@@ -22,16 +22,16 @@ parentconfig: molecule
 
 packages:
     - package: "systemd"
-      version: "261.2"
+      version: "262.3"
 
     - package: "systemd_man_pages"
-      version: "261.2"
+      version: "262.2"
 
     - package: "cpio"
       version: "2.15"
 
     - package: "dracut"
-      version: "112"
+      version: "113"
 
 build:
     - task: change_enviroment

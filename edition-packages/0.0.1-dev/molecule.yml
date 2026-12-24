@@ -12,13 +12,13 @@ packages:
       version: "2.73"
 
     - package: "automake"
-      version: "1.18.1"
+      version: "1.20"
 
     - package: "bash"
       version: "5.3"
 
     - package: "bc"
-      version: "7.0.3"
+      version: "7.1.0"
 
     - package: "binutils"
       version: "2.47"
@@ -33,10 +33,10 @@ packages:
       version: "0.15.2"
 
     - package: "coreutils"
-      version: "9.11"
+      version: "9.12"
 
     - package: "dbus"
-      version: "1.16.2"
+      version: "1.16.6"
 
     - package: "dejagnu"
       version: "1.6.3"
@@ -48,10 +48,10 @@ packages:
       version: "1.47.4"
 
     - package: "elfutils"
-      version: "0.195"
+      version: "0.197"
 
     - package: "expat"
-      version: "2.8.3"
+      version: "2.11.0"
 
     - package: "expect"
       version: "5.45.4"
@@ -63,13 +63,13 @@ packages:
       version: "4.11.0"
 
     - package: "flex"
-      version: "2.6.4"
+      version: "2.7.26"
 
     - package: "flit_core"
-      version: "4.0.2"
+      version: "4.2.0"
 
     - package: "gawk"
-      version: "5.4.1"
+      version: "5.4.2"
 
     - package: "gcc"
       version: "16.2.0"
@@ -93,16 +93,16 @@ packages:
       version: "3.12"
 
     - package: "groff"
-      version: "1.24.1"
+      version: "1.25.0"
 
     - package: "grub"
       version: "2.14"
 
     - package: "gzip"
-      version: "1.14"
+      version: "1.15"
 
     - package: "iana_etc"
-      version: "20260805"
+      version: "20261218"
 
     - package: "inetutils"
       version: "2.8"
@@ -111,7 +111,7 @@ packages:
       version: "0.51.0"
 
     - package: "iproute2"
-      version: "7.1.0"
+      version: "7.4.0"
 
     - package: "jinja2"
       version: "3.1.6"
@@ -120,16 +120,16 @@ packages:
       version: "2.10.0"
 
     - package: "kmod"
-      version: "34.2"
+      version: "34.4"
 
     - package: "less"
-      version: "704"
+      version: "710"
 
     - package: "libcap"
       version: "2.78"
 
     - package: "libffi"
-      version: "3.8.0"
+      version: "3.8.3"
 
     - package: "libpipeline"
       version: "1.5.8"
@@ -141,10 +141,10 @@ packages:
       version: "4.5.2"
 
     - package: "linux"
-      version: "7.1.8"
+      version: "7.3.11"
 
     - package: "lz4"
-      version: "1.10.0"
+      version: "1.11.1"
 
     - package: "m4"
       version: "1.4.21"
@@ -153,16 +153,16 @@ packages:
       version: "4.4.1"
 
     - package: "man_db"
-      version: "2.13.1"
+      version: "2.13.3"
 
     - package: "man_pages"
-      version: "6.18"
+      version: "6.21"
 
     - package: "markupsafe"
-      version: "3.0.3"
+      version: "3.0.4"
 
     - package: "meson"
-      version: "1.12.0"
+      version: "1.13.1"
 
     - package: "mpc"
       version: "1.4.1"
@@ -183,34 +183,34 @@ packages:
       version: "1.13.2"
 
     - package: "openssl"
-      version: "4.0.1"
+      version: "4.1.1"
 
     - package: "packaging"
-      version: "26.3"
+      version: "26.4"
 
     - package: "patch"
-      version: "2.8"
+      version: "2.8.1"
 
     - package: "pcre2"
-      version: "10.47"
+      version: "10.50"
 
     - package: "perl"
       version: "5.44.0"
 
     - package: "pkgconf"
-      version: "3.0.5"
+      version: "3.0.11"
 
     - package: "procps_ng"
-      version: "4.0.7"
+      version: "4.0.8"
 
     - package: "psmisc"
       version: "23.7"
 
     - package: "python"
-      version: "3.14.7"
+      version: "3.15.3"
 
     - package: "python_docs"
-      version: "3.14.7"
+      version: "3.15.3"
 
     - package: "readline"
       version: "8.3"
@@ -219,55 +219,58 @@ packages:
       version: "4.10"
 
     - package: "setuptools"
-      version: "84.0.0"
+      version: "84.2.1"
 
     - package: "shadow"
-      version: "4.20.2"
+      version: "4.20.5"
 
     - package: "sqlite"
-      version: "3530400"
+      version: "3550000"
 
     - package: "tar"
       version: "1.35"
 
     - package: "tcl"
-      version: "8.6.18"
+      version: "8.6.19"
 
     - package: "tcl_docs"
-      version: "8.6.18"
+      version: "8.6.19"
 
     - package: "texinfo"
       version: "7.3"
 
     - package: "tzdata"
-      version: "2026c"
+      version: "2026f"
 
     - package: "util_linux"
-      version: "2.42.2"
+      version: "2.42.4"
 
     - package: "vim"
-      version: "9.2.1025"
+      version: "9.2.1588"
 
     - package: "which"
-      version: "2.23"
+      version: "2.26"
 
     - package: "wheel"
       version: "0.48.0"
 
+    - package: "file_sharedir_install"
+      version: "0.14"
+
     - package: "xml_parser"
-      version: "2.47"
+      version: "2.61"
 
     - package: "xz"
-      version: "5.8.3"
+      version: "5.8.5"
 
     - package: "yq"
-      version: "4.35.1"
+      version: "4.55.1"
 
     - package: "zlib"
-      version: "1.3.2"
+      version: "1.4"
 
     - package: "zstd"
-      version: "1.5.7"
+      version: "1.6.0"
 
 
 build:
@@ -604,6 +607,10 @@ build:
         - task: compile
           package: perl
           buildmode: 2
+          
+        - task: compile
+          package: file_sharedir_install
+          buildmode: 1
           
         - task: compile
           package: xml_parser

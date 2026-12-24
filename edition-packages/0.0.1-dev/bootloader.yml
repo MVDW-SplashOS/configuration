@@ -39,7 +39,7 @@ packages:
     # - package: "eudev"
     #   version: "3.2.14"
     - package: "kexec_tools"
-      version: "2.0.29"
+      version: "2.0.32"
     - package: "efivar"
       version: "39"
     - package: "popt"
@@ -52,39 +52,39 @@ packages:
     # ---- phase 2: GTK4 + libadwaita stack ----------------------------------
     # Dependency order is expressed in the build list below.
     - package: "libpng"
-      version: "1.6.47"
+      version: "1.6.59"
     - package: "glib"
-      version: "2.84.4"
+      version: "2.90.3"
     - package: "libxml2"
-      version: "2.13.6"
+      version: "2.15.4"
     - package: "freetype"
-      version: "2.13.3"
-    - package: "fribidi"
-      version: "1.0.16"
-    - package: "harfbuzz"
-      version: "10.4.0"
-    - package: "fontconfig"
       version: "2.15.0"
+    - package: "fribidi"
+      version: "1.0.18"
+    - package: "harfbuzz"
+      version: "15.2.0"
+    - package: "fontconfig"
+      version: "2.18.4"
     - package: "pixman"
-      version: "0.44.2"
+      version: "0.46.4"
     - package: "cairo"
-      version: "1.18.4"
+      version: "1.18.6"
     - package: "graphene"
       version: "1.10.8"
     - package: "gdk_pixbuf"
-      version: "2.42.12"
+      version: "2.44.8"
     - package: "pango"
-      version: "1.56.3"
+      version: "1.58.3"
     - package: "libdrm"
-      version: "2.4.125"
+      version: "2.4.134"
     - package: "wayland"
-      version: "1.23.1"
+      version: "1.26.0"
     - package: "wayland_protocols"
-      version: "1.41"
+      version: "1.50"
     - package: "libxkbcommon"
-      version: "1.8.1"
+      version: "1.13.3"
     - package: "xkeyboard_config"
-      version: "2.44"
+      version: "2.48"
 
     # gtk4 requires epoxy, libjpeg and libtiff unconditionally (no
     # required: false on those dependency() calls). jpeg 9f and tiff 4.4.0
@@ -93,60 +93,63 @@ packages:
     # headers: EGL/eglplatform.h comes from mesa's egl.pc, so mako + mesa
     # build before it (mesa's codegen also needs the mako python module).
     - package: "jpeg"
-      version: "9f"
+      version: "10"
     - package: "tiff"
-      version: "4.4.0"
+      version: "4.7.2"
     - package: "mako"
-      version: "1.3.9"
+      version: "1.4.3"
     - package: "pyyaml"
-      version: "6.0.2"
+      version: "6.0.5"
     # CMake + LLVM before mesa: llvmpipe (fast CPU rendering for the boot
     # manager UI instead of softpipe)
     - package: "cmake"
-      version: "4.4.5"
+      version: "4.5.2"
     - package: "llvm"
-      version: "19.1.7"
+      version: "23.1.8"
     - package: "mesa"
-      version: "25.0.1"
+      version: "26.3.3"
     - package: "libepoxy"
       version: "1.5.10"
 
     - package: "gtk4"
-      version: "4.16.12"
+      version: "4.24.2"
 
     # libadwaita compiles its stylesheet with the sassc CLI at build time
     # (no prebuilt css in the tarball, and meson's wrap fallback needs
     # git/network); sassc links the libsass library.
     - package: "libsass"
-      version: "3.6.5"
+      version: "3.6.6"
     - package: "sassc"
       version: "3.6.2"
 
     # libadwaita 1.5 requires appstream unconditionally (About-window
-    # metadata); appstream needs libyaml, libxmlb and libcurl.
-    - package: "libyaml"
-      version: "0.2.5"
+    # metadata); appstream needs libfyaml, libxmlb and libcurl.
+    - package: "libfyaml"
+      version: "0.9.6"
     - package: "libxmlb"
-      version: "0.3.21"
+      version: "0.3.30"
     - package: "curl"
-      version: "8.18.0"
+      version: "8.24.0"
     - package: "appstream"
-      version: "1.0.4"
+      version: "1.2.4"
 
+    # reads the release notes for libadwaita's About window
+    - package: "ministream"
+      version: "0.99.1"
     - package: "libadwaita"
-      version: "1.5.6"
+      version: "1.10.0"
 
     # ---- phase 3: kiosk session + custom app -------------------------------
     - package: "libevdev"
-      version: "1.13.4"
+      version: "1.14.0"
     - package: "mtdev"
       version: "1.1.7"
     - package: "eudev"
-      version: "3.2.14"
+      version: "3.3.2"
     - package: "libinput"
-      version: "1.27.1"
+      version: "1.33.1"
     - package: "seatd"
-      version: "0.9.1"
+      version: "0.9.3"
     - package: "libliftoff"
       version: "0.5.0"
 
@@ -154,14 +157,14 @@ packages:
     # pnp.ids) and libdisplay-info (EDID parsing; its git-wrap fallback
     # can't work in the chroot).
     - package: "hwdata"
-      version: "0.390"
+      version: "0.414"
     - package: "libdisplay-info"
-      version: "0.2.0"
+      version: "0.4.0"
 
     - package: "wlroots"
-      version: "0.18.2"
+      version: "0.20.3"
     - package: "cage"
-      version: "0.2.0"
+      version: "0.3.1"
     - package: "splash_boot_manager"
       version: "0.1.15"
 
@@ -176,14 +179,14 @@ packages:
     # kernel module to mount a bcachefs SplashOS partition (buildmode 2 =
     # module only; btrfs is built into the kernel).
     - package: "squashfs_tools"
-      version: "4.6.1"
+      version: "4.7.5"
     - package: "bcachefs_tools"
       version: "1.39.7"
 
     # ---- toolchain: rust for splash-boot-manager (phase 3, Rust/GTK4) -----
     # Bootstrap install of pre-built rustc/cargo binaries (no compilation).
     - package: "rust"
-      version: "1.100.0"
+      version: "1.100.1"
 
     # ---- phase 2: GTK4 + libadwaita stack (packaged - see BuildScripts) ----
     # glib, pango, cairo, harfbuzz, fribidi, gdk_pixbuf, graphene,
@@ -420,9 +423,9 @@ build:
           buildmode: 1
 
         # libadwaita 1.5 requires appstream unconditionally (About-window
-        # metadata); appstream needs libyaml, libxmlb and libcurl.
+        # metadata); appstream needs libfyaml, libxmlb and libcurl.
         - task: compile
-          package: libyaml
+          package: libfyaml
           buildmode: 1
 
         - task: compile
@@ -435,6 +438,10 @@ build:
 
         - task: compile
           package: appstream
+          buildmode: 1
+
+        - task: compile
+          package: ministream
           buildmode: 1
 
         - task: compile
