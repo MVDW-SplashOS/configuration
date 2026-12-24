@@ -458,6 +458,9 @@ packages:
     # Editor's editing widget.
     - package: "gtksourceview5"
       version: "5.14.2"
+    # servers and cloud storage in Files (85 MB, 31 MB compressed)
+    - package: "rclone"
+      version: "1.76.1"
     - package: "splash_files"
       version: "0.2.0"
     - package: "splash_text_editor"
@@ -1120,6 +1123,9 @@ build:
         # the SplashOS apps
         - task: compile
           package: gtksourceview5
+          buildmode: 1
+        - task: compile
+          package: rclone
           buildmode: 1
         - task: compile
           package: splash_files

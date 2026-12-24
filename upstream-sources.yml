@@ -1185,6 +1185,10 @@ splash_settings:
 splash_report:
   url: "https://github.com/MVDW-SplashOS/SplashReport/releases/download/v{VERSION}/splash_report-{VERSION}.tar.xz"
   subdir: true
+# rclone: the official static binary, for servers and cloud storage in Files.
+rclone:
+  url: "https://downloads.rclone.org/v{VERSION}/rclone-v{VERSION}-linux-amd64.zip"
+  subdir: true
 # SplashOS apps, one repository each.
 splash_files:
   url: "https://github.com/MVDW-SplashOS/SplashFiles/releases/download/v{VERSION}/splash_files-{VERSION}.tar.xz"
