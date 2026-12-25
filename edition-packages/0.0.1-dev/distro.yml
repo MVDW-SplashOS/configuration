@@ -62,7 +62,15 @@ build:
             echo "LANG=C.UTF-8" > /etc/locale.conf
             # systemd 261's udev rules give /dev/rtc* and /dev/ptp* to it
             getent group clock >/dev/null || groupadd -r clock
-            KVER=$(basename $(ls -d /lib/modules/*))
+            # An update to another kernel leaves the old one: everything after
+            # this expects one, and `basename` of two gave the oldest. The boot
+            # manager keeps its own copy of the old one ("previous kernel").
+            KVER=$(ls /lib/modules | sort -V | tail -n1)
+            [ -s "/lib/modules/$KVER/modules.dep" ]
+            for old in $(ls /lib/modules); do
+                [ "$old" = "$KVER" ] || rm -rf "/lib/modules/$old" "/boot/vmlinuz-$old-"* \
+                    "/boot/System.map-$old" "/boot/config-$old" "/boot/initramfs-$old.img"
+            done
             dracut --force --kver "$KVER" /boot/initramfs-"$KVER".img
 
     - task: custom
