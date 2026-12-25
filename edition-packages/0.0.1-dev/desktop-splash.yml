@@ -465,6 +465,11 @@ packages:
       version: "1.3.0"
     - package: "splash_shell"
       version: "0.1.0"
+    # in a virtual machine the desktop follows the size of its window
+    - package: "spice_protocol"
+      version: "0.14.5"
+    - package: "spice_vdagent"
+      version: "0.23.0"
     # ---- portals (Flatpak integration) and apps ----
     - package: "xdg_desktop_portal"
       version: "1.22.2"
@@ -1167,6 +1172,12 @@ build:
           buildmode: 1
         - task: compile
           package: splash_shell
+          buildmode: 1
+        - task: compile
+          package: spice_protocol
+          buildmode: 1
+        - task: compile
+          package: spice_vdagent
           buildmode: 1
         # ---- portals (Flatpak integration) and apps ----
         - task: compile

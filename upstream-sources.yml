@@ -939,6 +939,13 @@ xdg_desktop_portal_gtk:
 zig_0_17:
   url: "https://ziglang.org/download/{VERSION}/zig-x86_64-linux-{VERSION}.tar.xz"
   subdir: true
+# the agent for virtual machines with a SPICE screen, and the headers for it
+spice_protocol:
+  url: "https://www.spice-space.org/download/releases/spice-protocol-{VERSION}.tar.xz"
+  subdir: "spice-protocol-{VERSION}"
+spice_vdagent:
+  url: "https://www.spice-space.org/download/releases/spice-vdagent-{VERSION}.tar.bz2"
+  subdir: "spice-vdagent-{VERSION}"
 # realtime scheduling for PipeWire; Bluetooth's SBC audio codec
 rtkit:
   url: "https://gitlab.freedesktop.org/pipewire/rtkit/-/archive/v{VERSION}/rtkit-v{VERSION}.tar.gz"
