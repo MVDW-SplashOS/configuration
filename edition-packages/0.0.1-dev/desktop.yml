@@ -76,6 +76,13 @@ build:
                 rm -rf /home
                 ln -sfn var/home /home
             fi
+            # systemd's own home.conf wants /home to be a folder and complains
+            # at every boot; this one replaces it.
+            install -dv -m755 /etc/tmpfiles.d
+            cat > /etc/tmpfiles.d/home.conf << "EOF"
+            q /var/home 0755 - - -
+            q /srv 0755 - - -
+            EOF
 
             # ---- first desktop user ------------------------------------------
             # A development image needs a usable login. The password is

@@ -1337,6 +1337,15 @@ build:
             systemctl enable accounts-daemon.service
             # wpa_supplicant/colord/geoclue/polkit are D-Bus activated.
 
+            # Avahi (printers, scanners) announces this computer as
+            # <name>.local. resolved only looks such names up: two that
+            # answer for the same name get in each other's way.
+            install -dv -m755 /etc/systemd/resolved.conf.d
+            cat > /etc/systemd/resolved.conf.d/10-splashos-mdns.conf << "EOF"
+            [Resolve]
+            MulticastDNS=resolve
+            EOF
+
             # The OS root is immutable (/etc is a volatile overlay): keep
             # Wi-Fi/VPN profiles on the persistent /var instead.
             install -dv -m755 /etc/NetworkManager/conf.d
