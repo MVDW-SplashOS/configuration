@@ -257,6 +257,9 @@ packages:
       version: "2.10.4"
     - package: "libpwquality"
       version: "1.5.0"
+    # administrator rights in a terminal, for members of wheel
+    - package: "sudo"
+      version: "1.9.17p2"
     # ---- secrets / keyring ----
     # ---- audio / media ----
     - package: "alsa_lib"
@@ -891,6 +894,9 @@ build:
           buildmode: 1
         - task: compile
           package: libpwquality
+          buildmode: 1
+        - task: compile
+          package: sudo
           buildmode: 1
         # ---- secrets / keyring ----
         # ---- audio / media ----

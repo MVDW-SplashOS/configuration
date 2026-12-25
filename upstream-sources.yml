@@ -691,6 +691,9 @@ nghttp2:
 linux_pam:
   url: "https://github.com/linux-pam/linux-pam/releases/download/v{VERSION}/Linux-PAM-{VERSION}.tar.xz"
   subdir: true
+sudo:
+  url: "https://www.sudo.ws/dist/sudo-{VERSION}.tar.gz"
+  subdir: true
 gcr3:
   url: "https://download.gnome.org/sources/gcr/{VERSION_MAJOR}.{VERSION_MINOR}/gcr-{VERSION}.tar.xz"
   subdir: true
