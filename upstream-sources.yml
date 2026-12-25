@@ -866,6 +866,11 @@ gsettings_desktop_schemas:
 adwaita_icon_theme:
   url: "https://download.gnome.org/sources/adwaita-icon-theme/{VERSION_MAJOR}/adwaita-icon-theme-{VERSION}.tar.xz"
   subdir: true
+# SplashOS icon theme (a fork of WhiteSur). Its GitHub Action publishes the
+# source tarball.
+splash_icons:
+  url: "https://github.com/MVDW-SplashOS/SplashIcons/releases/download/v{VERSION}/splash_icons-{VERSION}.tar.xz"
+  subdir: true
 gnome_backgrounds:
   url: "https://download.gnome.org/sources/gnome-backgrounds/{VERSION_MAJOR}/gnome-backgrounds-{VERSION}.tar.xz"
   subdir: true

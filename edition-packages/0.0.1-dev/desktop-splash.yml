@@ -235,6 +235,9 @@ packages:
       version: "51.0"
     - package: "adwaita_icon_theme"
       version: "51.0"
+    # the default icon theme; Adwaita has the icons it lacks
+    - package: "splash_icons"
+      version: "1.0.0"
     - package: "dconf"
       version: "51.0"
     # ---- TLS + HTTP (trust store: p11-kit/make-ca from desktop-base) ----
@@ -862,6 +865,9 @@ build:
           buildmode: 1
         - task: compile
           package: adwaita_icon_theme
+          buildmode: 1
+        - task: compile
+          package: splash_icons
           buildmode: 1
         - task: compile
           package: dconf
