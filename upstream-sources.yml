@@ -1240,6 +1240,19 @@ splash_report:
 rclone:
   url: "https://downloads.rclone.org/v{VERSION}/rclone-v{VERSION}-linux-amd64.zip"
   subdir: true
+# Vulkan
+vulkan_headers:
+  url: "https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-{VERSION}.tar.gz"
+  subdir: true
+vulkan_loader:
+  url: "https://github.com/KhronosGroup/Vulkan-Loader/archive/refs/tags/vulkan-sdk-{VERSION}.tar.gz"
+  subdir: true
+venus_protocol:
+  url: "https://gitlab.freedesktop.org/virgl/venus-protocol/-/archive/v{VERSION}/venus-protocol-v{VERSION}.tar.gz"
+  subdir: "venus-protocol-v{VERSION}"
+glslang:
+  url: "https://github.com/KhronosGroup/glslang/archive/refs/tags/vulkan-sdk-{VERSION}.tar.gz"
+  subdir: true
 # virtual machines
 qemu:
   url: "https://download.qemu.org/qemu-{VERSION}.tar.xz"
