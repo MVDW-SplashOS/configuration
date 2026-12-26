@@ -1313,6 +1313,9 @@ splash_camera:
 splash_ocr:
   url: "https://github.com/MVDW-SplashOS/SplashOCR/releases/download/v{VERSION}/splash_ocr-{VERSION}.tar.xz"
   subdir: true
+splash_search:
+  url: "https://github.com/MVDW-SplashOS/SplashSearch/releases/download/v{VERSION}/splash_search-{VERSION}.tar.xz"
+  subdir: true
 splash_media:
   url: "https://github.com/MVDW-SplashOS/SplashMedia/releases/download/v{VERSION}/splash_media-{VERSION}.tar.xz"
   subdir: true

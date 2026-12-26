@@ -534,6 +534,10 @@ packages:
     # reads text in pictures, for SplashMedia and Surf
     - package: "splash_ocr"
       version: "0.1.0"
+    # finds files by what is in them: the overview's search and SplashFiles
+    # (needs SQLite, FFmpeg and Poppler)
+    - package: "splash_search"
+      version: "0.1.0"
     - package: "splash_media"
       version: "0.1.0"
     # the app store: needs libflatpak (desktop-base)
@@ -1288,6 +1292,9 @@ build:
           buildmode: 1
         - task: compile
           package: splash_ocr
+          buildmode: 1
+        - task: compile
+          package: splash_search
           buildmode: 1
         - task: compile
           package: splash_media
