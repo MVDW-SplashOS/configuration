@@ -48,6 +48,9 @@ packages:
       version: "2.15.4"
     - package: "shared_mime_info"
       version: "2.5.1"
+    # before gdk_pixbuf, which reads JPEG with it (tiff, GTK and others follow)
+    - package: "jpeg"
+      version: "10"
     - package: "gdk_pixbuf"
       version: "2.44.8"
     - package: "libfyaml"
@@ -180,6 +183,9 @@ build:
           buildmode: 1
         - task: compile
           package: shared_mime_info
+          buildmode: 1
+        - task: compile
+          package: jpeg
           buildmode: 1
         - task: compile
           package: gdk_pixbuf

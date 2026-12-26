@@ -145,8 +145,6 @@ packages:
       version: "1.13.3"
     - package: "xkbcomp"
       version: "1.5.0"
-    - package: "jpeg"
-      version: "10"
     - package: "tiff"
       version: "4.7.2"
     - package: "mako"
@@ -780,9 +778,6 @@ build:
           buildmode: 2
         - task: compile
           package: xkbcomp
-          buildmode: 1
-        - task: compile
-          package: jpeg
           buildmode: 1
         - task: compile
           package: tiff
