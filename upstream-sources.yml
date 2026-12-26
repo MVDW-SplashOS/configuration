@@ -1240,6 +1240,25 @@ splash_report:
 rclone:
   url: "https://downloads.rclone.org/v{VERSION}/rclone-v{VERSION}-linux-amd64.zip"
   subdir: true
+# virtual machines
+qemu:
+  url: "https://download.qemu.org/qemu-{VERSION}.tar.xz"
+  subdir: true
+dtc:
+  url: "https://www.kernel.org/pub/software/utils/dtc/dtc-{VERSION}.tar.xz"
+  subdir: true
+libslirp:
+  url: "https://gitlab.freedesktop.org/slirp/libslirp/-/archive/v{VERSION}/libslirp-v{VERSION}.tar.gz"
+  subdir: "libslirp-v{VERSION}"
+libtpms:
+  url: "https://github.com/stefanberger/libtpms/archive/refs/tags/v{VERSION}.tar.gz"
+  subdir: true
+swtpm:
+  url: "https://github.com/stefanberger/swtpm/archive/refs/tags/v{VERSION}.tar.gz"
+  subdir: true
+virglrenderer:
+  url: "https://gitlab.freedesktop.org/virgl/virglrenderer/-/archive/{VERSION}/virglrenderer-{VERSION}.tar.gz"
+  subdir: true
 # SplashOS apps, one repository each.
 splash_files:
   url: "https://github.com/MVDW-SplashOS/SplashFiles/releases/download/v{VERSION}/splash_files-{VERSION}.tar.xz"
@@ -1268,6 +1287,9 @@ splash_passwords:
   subdir: true
 splash_notes:
   url: "https://github.com/MVDW-SplashOS/SplashNotes/releases/download/v{VERSION}/splash_notes-{VERSION}.tar.xz"
+  subdir: true
+splash_virtuals:
+  url: "https://github.com/MVDW-SplashOS/Virtuals/releases/download/v{VERSION}/splash_virtuals-{VERSION}.tar.xz"
   subdir: true
 splash_translate:
   url: "https://github.com/MVDW-SplashOS/SplashTranslate/releases/download/v{VERSION}/splash_translate-{VERSION}.tar.xz"
