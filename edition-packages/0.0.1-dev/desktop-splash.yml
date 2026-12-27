@@ -230,8 +230,8 @@ packages:
       version: "2.003"
     - package: "noto_sans_math"
       version: "3.000"
-    - package: "noto_emoji"
-      version: "2.051"
+    - package: "twemoji"
+      version: "17.0.3"
     # Chinese, Japanese, Korean; the UI font (after gsettings_desktop_schemas)
     - package: "noto_sans_cjk"
       version: "2.004"
@@ -903,7 +903,7 @@ build:
           package: noto_sans_math
           buildmode: 1
         - task: compile
-          package: noto_emoji
+          package: twemoji
           buildmode: 1
         - task: compile
           package: noto_sans_cjk

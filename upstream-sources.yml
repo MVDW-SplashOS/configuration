@@ -892,6 +892,9 @@ noto_sans_symbols:
 noto_sans_math:
   url: "https://github.com/notofonts/math/releases/download/NotoSansMath-v{VERSION}/NotoSansMath-v{VERSION}.zip"
   subdir: false
+twemoji:
+  url: "https://github.com/JoeBlakeB/ttf-twemoji/releases/download/{VERSION}/Twemoji-{VERSION}.ttf"
+  subdir: false
 noto_emoji:
   url: "https://github.com/googlefonts/noto-emoji/archive/refs/tags/v{VERSION}.tar.gz"
   subdir: true
