@@ -536,6 +536,9 @@ packages:
     # (needs SQLite, FFmpeg and Poppler)
     - package: "splash_search"
       version: "0.1.0"
+    # the computers of a SplashOS account: files, clipboard, notifications
+    - package: "splash_link"
+      version: "0.1.0"
     - package: "splash_media"
       version: "0.1.0"
     # the app store: needs libflatpak (desktop-base)
@@ -1290,6 +1293,9 @@ build:
           buildmode: 1
         - task: compile
           package: splash_search
+          buildmode: 1
+        - task: compile
+          package: splash_link
           buildmode: 1
         - task: compile
           package: splash_media
