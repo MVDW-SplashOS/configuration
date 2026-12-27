@@ -539,6 +539,9 @@ packages:
     # (needs SQLite, FFmpeg and Poppler)
     - package: "splash_search"
       version: "0.1.0"
+    # its models that name what is in pictures and films, and who (1.9 GB)
+    - package: "splash_search_names"
+      version: "0.1.0"
     # the computers of a SplashOS account: files, clipboard, notifications
     - package: "splash_link"
       version: "0.1.0"
@@ -1308,6 +1311,9 @@ build:
           buildmode: 1
         - task: compile
           package: splash_search
+          buildmode: 1
+        - task: compile
+          package: splash_search_names
           buildmode: 1
         - task: compile
           package: splash_link

@@ -1322,6 +1322,9 @@ splash_ocr:
 splash_search:
   url: "https://github.com/MVDW-SplashOS/SplashSearch/releases/download/v{VERSION}/splash_search-{VERSION}.tar.xz"
   subdir: true
+splash_search_names:
+  url: "https://github.com/MVDW-SplashOS/SplashSearch/releases/download/v{VERSION}/splash_search_names-{VERSION}.tar.xz"
+  subdir: true
 splash_link:
   url: "https://github.com/MVDW-SplashOS/SplashLink/releases/download/v{VERSION}/splash_link-{VERSION}.tar.xz"
   subdir: true
