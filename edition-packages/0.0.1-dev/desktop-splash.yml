@@ -571,7 +571,7 @@ packages:
     - package: "protobuf"
       version: "37.1"
     - package: "splash_messages"
-      version: "0.1.0"
+      version: "0.2.0"
     # ---- printing: CUPS with Avahi discovery, Samba client (SMB printers) ----
     - package: "libdaemon"
       version: "0.14"
