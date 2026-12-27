@@ -1331,6 +1331,16 @@ splash_downloads:
 surf_browser:
   url: "https://github.com/MVDW-SplashOS/SurfBrowser/releases/download/v{VERSION}/surf_browser-{VERSION}.tar.xz"
   subdir: true
+splash_messages:
+  url: "https://github.com/MVDW-SplashOS/SplashMessages/releases/download/v{VERSION}/splash_messages-{VERSION}.tar.xz"
+  subdir: true
+# what splash_messages is built with
+abseil_cpp:
+  url: "https://github.com/abseil/abseil-cpp/releases/download/{VERSION}/abseil-cpp-{VERSION}.tar.gz"
+  subdir: true
+protobuf:
+  url: "https://github.com/protocolbuffers/protobuf/releases/download/v{VERSION}/protobuf-{VERSION}.tar.gz"
+  subdir: true
 # Surf's engine: a minimal CEF build like Spotify's official one,
 # but with H.264 and AAC (protected video and most streaming sites need
 # them), built for Surf and published on its releases (tag

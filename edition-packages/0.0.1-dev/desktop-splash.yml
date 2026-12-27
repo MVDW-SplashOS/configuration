@@ -563,6 +563,15 @@ packages:
       version: "0.4.9.18"
     - package: "surf_browser"
       version: "0.3.0"
+    # Discord, WhatsApp, Signal and other chats, with Surf's engine; Files
+    # shares files with it. protobuf (needs abseil_cpp) is for building it:
+    # Signal's formats.
+    - package: "abseil_cpp"
+      version: "20260817.0"
+    - package: "protobuf"
+      version: "37.1"
+    - package: "splash_messages"
+      version: "0.1.0"
     # ---- printing: CUPS with Avahi discovery, Samba client (SMB printers) ----
     - package: "libdaemon"
       version: "0.14"
@@ -1402,6 +1411,15 @@ build:
           buildmode: 1
         - task: compile
           package: surf_browser
+          buildmode: 1
+        - task: compile
+          package: abseil_cpp
+          buildmode: 1
+        - task: compile
+          package: protobuf
+          buildmode: 1
+        - task: compile
+          package: splash_messages
           buildmode: 1
 
         - task: custom
