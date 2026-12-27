@@ -509,6 +509,9 @@ packages:
       version: "0.1.0"
     - package: "splash_translate"
       version: "0.1.0"
+    # what runs, what it uses, and ending it (Ctrl+Shift+Esc)
+    - package: "splash_task_manager"
+      version: "0.1.0"
     # the keyring of the system, and the logins of password managers
     - package: "splash_passwords"
       version: "0.1.0"
@@ -1268,6 +1271,9 @@ build:
           buildmode: 1
         - task: compile
           package: splash_translate
+          buildmode: 1
+        - task: compile
+          package: splash_task_manager
           buildmode: 1
         - task: compile
           package: splash_passwords
